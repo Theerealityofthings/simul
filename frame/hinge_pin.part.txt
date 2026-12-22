@@ -1,0 +1,9 @@
+partdown 2
+part "Hinge pin" {
+  material "304 stainless"
+  color "#8f9398"
+  bought
+  sketch plan on xy { outline = circle(d: 1.26) }
+  pin = extrude(plan, 2.5)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,32 @@
+partdown 2
+part "Battery tip" {
+  use s = part("sizes.part")
+  material "PA12"
+  color "#4f4d4b"
+  made by print(process: "SLS")
+  or made by injection_mold, material "PA12"
+  // the part behind the ear: a slim nose that grows into the battery
+  sketch side_plan on yz(s.out - s.tip_t) { outline = polygon([[104.13, 10.45], [115.63, 3.99], [150.03, -24.23], [140.14, -36.28], [105.74, -8.07], [97.15, 1.95]], corner: [0.6, 14, 4.5, 4.5, 14, 0.6]) }
+  body = extrude(side_plan, s.tip_t)
+  frame taper_view = place(origin: [s.pin_x, s.tip_y, s.tip_z], z: [0, 0.634, 0.773], x: [1, 0, 0])
+  // the nose is thin where it meets the arm and thickens only toward the head
+  sketch taper_plan on taper_view { wedge = polygon([[-9, -3], [-1.95, -3], [-1.95, 0], [s.out - s.tip_t - s.pin_x, 13], [-9, 13]]) }
+  taper = cut(taper_plan, depth: 40, from: -20)
+  soft = fillet(edges(body.right, body.sides), 1.4)
+
+  frame joint_face = place(origin: [s.pin_x, s.tip_y, s.tip_z], z: [0, -0.773, 0.634], x: [1, 0, 0])
+  // the arm's end slides in here, against spring contacts; loose tips keep their contacts out of reach
+  sketch slot_plan on joint_face { slot = rect(2.05, 5.25, corner: 0.3) }
+  slot = cut(slot_plan, depth: 10.9, from: -0.4)
+  sketch magnet_plan on joint_face { magnets = repeat(rect(3.1, 1.9), at: [[0, 3.95], [0, -3.95]]) }
+  magnet_pockets = cut(magnet_plan, depth: 3.4, from: -0.4)
+
+  // room for the battery and its protection circuit, closed by a lid
+  sketch cell_plan on yz(s.out - 0.65) { outline = move(turn(rect(43, 13.3, corner: 1.5), -39.36 deg), by: [127.23, -15.61]) }
+  cell_bay = cut(cell_plan, depth: 6.6)
+  sketch lid_plan on yz(s.out - s.tip_t + 0.7) { outline = move(turn(rect(44.2, 14.1, corner: 4), -39.36 deg), by: [127.4, -15.75]) }
+  lid_step = cut(lid_plan, depth: 3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame magnet_seat = place(origin: [s.pin_x, s.tip_y, s.tip_z], z: [0, -0.773, 0.634], x: [1, 0, 0])
+  frame seat = place(origin: [s.pin_x, s.tip_y, s.tip_z], z: [0, 0.773, -0.634], x: [1, 0, 0])
+}

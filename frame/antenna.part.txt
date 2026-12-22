@@ -1,0 +1,16 @@
+partdown 2
+part "Antenna window" {
+  use s = part("sizes.part")
+  // why: radio waves can't leave through metal; this plastic faces away from the head and carries the antennas on its back
+  material "PA12"
+  color "#6c6864"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  sketch plan on yz(s.out - 0.78) { outline = rect(33.8, 8.3, center: [21, s.mid], corner: 2.4) }
+  window = extrude(plan, 0.78)
+  sketch metal_plan on window.left { cellular = rect(30, 3, center: [-21, s.mid - 1.8], corner: 0.4)
+    gps_and_wifi = rect(16, 2, center: [-14, s.mid + 2.4], corner: 0.4) }
+  antennas = extrude(metal_plan, 0.1)
+  color antennas.left "#c98a4b"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

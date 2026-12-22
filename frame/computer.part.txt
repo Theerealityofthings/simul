@@ -1,0 +1,23 @@
+partdown 2
+part "Computer board" {
+  use s = part("sizes.part")
+  material "FR-4" (density: 0.00185 g/mm3)
+  color "#3f8f6b"
+  bought
+  // rough: about half the area of the ready-made module, so this is the tightest part of the design
+  sketch plan on yz(s.ax + 2.4) { outline = rect(28.6, 12.6, center: [16.9, s.mid], corner: 1.5) }
+  board = extrude(plan, 0.8)
+  // the main chip faces the metal wall; the one-piece memory and storage sits right behind it
+  sketch chip_plan on board.right { chip = rect(14, 12, center: [10.2, s.mid])
+    power_chips = repeat(rect(5.5, 5.5), at: [[21, s.mid + 3], [27.3, s.mid + 3], [21, s.mid - 3]]) }
+  chips = extrude(chip_plan, 1.1)
+  color chips.right "#70757c"
+  sketch memory_plan on board.left { memory_and_storage = rect(13, 11.5, center: [-10.2, s.mid]) }
+  memory = extrude(memory_plan, 1)
+  color memory.left "#70757c"
+  // why: the motion sensor sits here because this corner is rigid with the displays and the front camera
+  sketch motion_plan on board.left { motion_sensor = rect(2.5, 3, center: [-26, s.mid]) }
+  motion = extrude(motion_plan, 0.81)
+  color motion.left "#d9a441"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

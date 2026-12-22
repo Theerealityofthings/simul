@@ -1,0 +1,11 @@
+partdown 2
+part "Battery" {
+  use s = part("sizes.part")
+  // rough: a 500 mAh cell at about 570 Wh per litre, so 3.4 cc; pick a real cell with its own protection circuit
+  mass 9.5 g
+  color "#8f9aa8"
+  bought
+  sketch plan on yz(s.out - s.tip_t + 0.7) { outline = move(turn(rect(42, 13, corner: 1.5), -39.36 deg), by: [127.23, -15.61]) }
+  cell = extrude(plan, 6.2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "Front camera" {
+  material "Mixed" (density: 0.002 g/mm3)
+  color "#3d4148"
+  bought
+  // rough: a small lens over a color sensor whose picture area is 3.9 x 2.5 mm
+  sketch plan on xy { outline = circle(d: 6.5) }
+  body = extrude(plan, 4.6, down: true)
+  sketch glass_plan on xy { glass = circle(d: 2.8) }
+  glass = cut(glass_plan, depth: 0.5)
+  color glass.floor "#5f86a8"
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

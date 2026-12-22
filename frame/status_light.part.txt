@@ -1,0 +1,10 @@
+partdown 2
+part "Camera-on light" {
+  // why: it lights whenever the front camera runs, so people around can tell
+  material "Mixed" (density: 0.0015 g/mm3)
+  color "#d8d5cc"
+  bought
+  sketch plan on xy { outline = circle(d: 1.5) }
+  body = extrude(plan, 2, down: true)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

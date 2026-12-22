@@ -1,0 +1,12 @@
+partdown 2
+part "Eye camera" {
+  // rough: a 1.7 mm camera with a tiny infrared light on each side, set flush in the nose mount
+  material "Mixed" (density: 0.002 g/mm3)
+  color "#23262b"
+  bought
+  sketch plan on xy { outline = rect(4.6, 2.4, corner: 0.5) }
+  body = extrude(plan, 2, down: true)
+  sketch eye_plan on body.start { eye = circle(d: 1.4) }
+  eye = cut(eye_plan, depth: 0.3)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

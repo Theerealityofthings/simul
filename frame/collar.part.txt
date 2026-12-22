@@ -1,0 +1,11 @@
+partdown 2
+part "Collar" {
+  use s = part("sizes.part")
+  // why: magnets in the tip pull on this steel ring; titanium isn't magnetic
+  material "430 stainless" (density: 0.0077 g/mm3)
+  color "#d6c6a8"
+  made by machine then coat
+  sketch plan on xy { ring = rect(3.9, 11, corner: 1.6) - rect(1.95, 5.1) }
+  ring = extrude(plan, 1.2, down: true)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

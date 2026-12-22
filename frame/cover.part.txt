@@ -1,0 +1,14 @@
+partdown 2
+part "Corner cover" {
+  use s = part("sizes.part")
+  material "PA12"
+  color "#4f4d4b"
+  made by print(process: "SLS")
+  or made by print(process: "MJF"), material "PA12"
+  param side: count = 0 in 0..1 "0 right, 1 left"
+  let back = [s.seam, s.seam_left][side] - 5.4
+  // plastic between the warm metal and the skin
+  sketch plan on yz(s.ax) { outline = polygon([[1.6, s.low + 0.6], [back, s.low + 0.6], [back, s.top - 0.6], [1.6, s.top - 0.6]], corner: [0.8, 4, 2.4, 0.8]) }
+  cover = extrude(plan, 0.9)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

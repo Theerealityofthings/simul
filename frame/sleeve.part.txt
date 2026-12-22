@@ -1,0 +1,19 @@
+partdown 2
+part "Arm lining" {
+  use s = part("sizes.part")
+  material "TR90 nylon" (density: 0.00102 g/mm3)
+  color "#4f4d4b"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param side: count = 0 in 0..1 "0 right, 1 left"
+  let seam = [s.seam, s.seam_left][side]
+  // soft lining on the skin side; the flat cable lies between it and the strip
+  sketch side_plan on yz(s.pin_x - 0.9) { outline = polygon([[seam + 4, 12.3], [96.9, 12.3], [109.7, 1.7], [106.8, -1.8], [95.1, 7.7], [seam + 4, 7.7]], corner: [0.6, 12, 0.6, 0.6, 7, 0.6]) }
+  lining = extrude(side_plan, 0.79)
+  // eight gold contacts near the end, which plug into the battery tip
+  frame pad_face = place(origin: [s.pin_x - 0.9, 104.5, 3.03], z: [-1, 0, 0], x: [0, 0.773, -0.634])
+  sketch pad_plan on pad_face { pads = repeat(rect(1.4, 1.5, corner: 0.2), at: grid(center: [0.6, 0], count: [4, 2], step: [2.2, 2.1])) }
+  pads = cut(pad_plan, depth: 0.45, from: -0.3)
+  color pads.floor "#e0b545"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

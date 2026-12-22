@@ -1,0 +1,10 @@
+partdown 2
+part "Nose pad" {
+  material "Silicone" (density: 0.00115 g/mm3)
+  color "#a5a29e"
+  bought
+  sketch plan on xy { outline = ellipse(7, 12.5) }
+  pad = extrude(plan, 2.6)
+  soft = fillet(edges(pad.top, pad.sides), 1)
+  frame foot = place(pad.bottom, at: [0, 0])
+}

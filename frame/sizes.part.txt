@@ -1,0 +1,33 @@
+partdown 2
+part "Sizes" {
+  // why: every other file reads these, so one change moves the whole pair
+  param temple_gap: length = 130 in 125..160 "Between the corners, inside"
+  param pupils: length = 64 in 54..74 "Between the pupils"
+  param lens_t: length = 2.4 in 1.6..2.6 "Lens thickness"
+  // why: the lens faces the eye's relaxed gaze, a little below straight ahead
+  param lens_tilt: angle = 8 in 0..12 "Lens tilt toward the cheeks"
+  // the eye the display is fitted to: 17 mm from the waveguide to the pupil, level with the picture's center
+  // why: the computer sits here instead of in the arms; the metal front spreads its heat
+  param corner_t: length = 5.6 in 5.6..9 "Corner thickness"
+  param corner_h: length = 15 in 15..19 "Corner height"
+  param seam: length = 38 in 37..46 "Right hinge behind the lenses"
+  // why: the left hinge sits 8 mm further back, which makes room for the radios and lets the arms fold flat on each other
+  let seam_left = seam + 8
+  let ax = temple_gap / 2
+  let out = ax + corner_t
+  let low = 0.5
+  let top = corner_h + low
+  let mid = corner_h / 2 + low
+  // the arm: a thin titanium strip, at this height, centered on this line
+  param strip_t: length = 1 in 0.8..1.4 "Arm strip thickness"
+  let arm_z = 10
+  let pin_x = out - 1.9
+  // the battery tips, thicker toward the head and flush on the outside
+  let tip_t = 7.6
+  let tip_y = 100.64
+  let tip_z = 6.2
+  // the right lens outline, seen from the front, in x and z
+  let lens_pts = [[10, 15.6], [62.6, 17], [60, -17], [15.5, -21]]
+  sketch key_plan on xy { outline = circle(d: 4) }
+  key = extrude(key_plan, 1)
+}

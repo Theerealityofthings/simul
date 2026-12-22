@@ -1,0 +1,17 @@
+partdown 2
+part "Hinge root" {
+  use s = part("sizes.part")
+  material "Ti-6Al-4V"
+  color "#c9b48f"
+  made by machine then coat
+  // why: no screws; one pressed pin at the top and one at the bottom, with the cable between them
+  sketch upper on xy(s.arm_z + 2.4) { outline = circle(r: 1.9) + rect(1.9, 6.1, center: [0, -3.05], corner: 0.3) }
+  upper_ring = extrude(upper, 1.2)
+  sketch lower on xy(s.arm_z - 3.6) { outline = circle(r: 1.9) + rect(1.9, 6.1, center: [0, -3.05], corner: 0.3) }
+  lower_ring = extrude(lower, 1.2)
+  sketch bridge_plan on xy(s.arm_z - 3.6) { bridge = rect(0.8, 2.6, center: [-0.55, -4.8]) }
+  bridge = extrude(bridge_plan, 7.2)
+  sketch pin_plan on xy(-20) { hole = circle(d: 1.3) }
+  pin_holes = cut(pin_plan)
+  frame axis_foot = place(origin: [0, 0, s.arm_z], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Light engine" {
+  use s = part("sizes.part")
+  // rough: a 0.7 cc full-color block, the size Avegant lists for its AG-30L3; its real shape is not known yet
+  // why: at night only its red light runs, which spares night vision
+  mass 1.4 g
+  color "#d9a441"
+  bought
+  sketch plan on xz { outline = rect(9, 9, center: [58.8, 9], corner: 0.8) }
+  engine = extrude(plan, 8.6, down: true, from: -1.35)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

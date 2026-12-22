@@ -1,0 +1,22 @@
+partdown 2
+part "Power, 4G, Wi-Fi and GPS board" {
+  use s = part("sizes.part")
+  material "FR-4" (density: 0.00185 g/mm3)
+  color "#3f8f6b"
+  bought
+  // rough: radios on the outer side, power and position parts on the inner side; no Bluetooth antenna or software
+  sketch plan on yz(s.ax + 2.4) { outline = rect(36.6, 12.6, center: [20.9, s.mid], corner: 1.5) }
+  board = extrude(plan, 0.8)
+  sketch chip_plan on board.right { modem = rect(9, 9, center: [30.5, s.mid])
+    modem_amplifier = rect(6, 7, center: [21, s.mid])
+    wifi = rect(7, 7, center: [11.5, s.mid]) }
+  chips = extrude(chip_plan, 1.1)
+  color chips.right "#70757c"
+  sketch power_plan on board.left { power_chip = rect(6, 6, center: [-9, s.mid])
+    coil = rect(5, 5, center: [-17, s.mid])
+    gps = rect(4.5, 4.5, center: [-24.5, s.mid])
+    compass = rect(2, 2, center: [-30, s.mid]) }
+  power_chips = extrude(power_plan, 1)
+  color power_chips.left "#70757c"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

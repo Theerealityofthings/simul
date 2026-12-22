@@ -1,0 +1,19 @@
+partdown 2
+part "Display lens" {
+  use s = part("sizes.part")
+  // rough: a 0.7 mm full-color waveguide between two thin plastic lenses; its real outline comes from the display supplier
+  // why: the inner lens sets the picture's focus 2 m away (and can hold a prescription); the outer one cancels it for the real world
+  material "Glass and plastic" (density: 0.0016 g/mm3)
+  color "#a9cdd8"
+  bought
+  sketch plan on xz(3 - s.lens_t) { outline = polygon(s.lens_pts, corner: [13, 12, 17, 16]) }
+  lens = extrude(plan, s.lens_t - 0.05)
+  // the inner lens is cut away where the light engine meets the waveguide
+  sketch notch_plan on xz(1.4) { notch = rect(12, 11, center: [59.6, 9], corner: 0.8) }
+  notch = cut(notch_plan, depth: 3)
+  // the glowing area: big enough that the whole picture stays visible as the eye moves 2.6 mm off its place
+  sketch picture_plan on lens.back { outline = rect(18.4, 16.4, center: [-s.pupils / 2, 0], corner: 1.5) }
+  picture = extrude(picture_plan, 0.1)
+  color picture.back "#e0553f"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

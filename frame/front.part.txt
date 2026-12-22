@@ -1,0 +1,126 @@
+partdown 2
+part "Front frame" {
+  use s = part("sizes.part")
+  material "Magnesium AZ91D" (density: 0.00181 g/mm3)
+  color "#74706c"
+  made by machine then coat
+  or made by cast as "Die casting", material "Magnesium AZ91D" (density: 0.00181 g/mm3)
+  param thick: length = 4.2 in 4..7 "Front thickness"
+  param brow: length = 3.2 in 3..6 "Brow height"
+  param lower_rim: length = 2.2 in 2..5 "Lower rim"
+  // why: the lens tilt already turns the front 8 degrees down, so the camera looks 20 degrees down when worn
+  param look_down: angle = 12 in 0..30 "Front camera tilt"
+  let out = s.out
+
+  // why: thin rims keep more lens than frame in view; only the top corners reach out, to cover the arms
+  sketch face_plan on xz {
+    side = polygon([[10 - brow, 15.4 + brow], [66, 17.1 + brow], [out, 17.4], [out, 3.2], [66.4, -4], [60.2 + lower_rim, -17 - lower_rim], [15.6 - lower_rim, -21 - lower_rim]], corner: [5, 7, 2.5, 3, 9, 18, 17])
+    both = side + mirror(side, across: y) + rect(24, 9.4, center: [0, 13.9], corner: 0.6)
+    outline = round(both, 3)
+  }
+  face = extrude(face_plan, thick)
+
+  // why: the corners hold the computer (right) and the power and radio board (left), so the arms can be thin strips
+  sketch right_plan on yz(s.ax) { corner_side = polygon([[-0.5, s.low], [s.seam - 2.2, s.low], [s.seam - 2.2, s.top], [-0.5, s.top]], corner: [0, 5, 3, 0]) }
+  right_corner = extrude(right_plan, s.corner_t)
+  soft_right = fillet(edges(right_corner.right, right_corner.side(corner_side.edge[0]) + right_corner.side(corner_side.edge[1]) + right_corner.side(corner_side.edge[2])), 1.8)
+  sketch left_plan on yz(-s.ax - s.corner_t) { corner_side = polygon([[-0.5, s.low], [s.seam_left - 2.2, s.low], [s.seam_left - 2.2, s.top], [-0.5, s.top]], corner: [0, 5, 3, 0]) }
+  left_corner = extrude(left_plan, s.corner_t)
+  soft_left = fillet(edges(left_corner.left, left_corner.side(corner_side.edge[0]) + left_corner.side(corner_side.edge[1]) + left_corner.side(corner_side.edge[2])), 1.8)
+
+  // the lens drops in from behind and rests on a 0.7 mm lip
+  sketch window_plan on xz {
+    lens = offset(polygon(s.lens_pts, corner: [13, 12, 17, 16]), -0.7)
+    outline = lens + mirror(lens, across: y)
+  }
+  windows = cut(window_plan)
+  sketch seat_plan on face.back {
+    lens = offset(polygon(s.lens_pts, corner: [13, 12, 17, 16]), 0.1)
+    outline = lens + mirror(lens, across: y)
+  }
+  lens_seats = cut(seat_plan, depth: 3)
+
+  // the light engines tuck behind the top outer corners of the lenses, right beside the metal corners
+  sketch house_plan on xz(0) {
+    house = rect(s.ax + 0.6 - 53.5, 10.8, center: [(s.ax + 0.6 + 53.5) / 2, 9], corner: 0.8)
+    outline = house + mirror(house, across: y)
+  }
+  houses = extrude(house_plan, 8.1, down: true)
+  sketch engine_plan on xz(1.5) {
+    room = rect(9.2, 9.2, center: [58.8, 9], corner: 0.8)
+    outline = room + mirror(room, across: y)
+  }
+  engine_rooms = cut(engine_plan, depth: 8.9)
+
+  // why: each eye camera hides in the mount of its nose pad, so nothing extra shows
+  sketch mount_plan on xz(0) {
+    mount = rect(4.3, 6.4, center: [11.2, 1.6], corner: 0.8)
+    outline = mount + mirror(mount, across: y)
+  }
+  mounts = extrude(mount_plan, 4.4, down: true)
+  frame eye_seat = place(origin: [12.3, 3.3, 1.6], z: [0.775, 0.62, 0.116], x: [-0.0905, -0.0724, 0.9933])
+  sketch slope_plan on eye_seat { slope = rect(14, 9) }
+  slope = cut(slope_plan, depth: 3, from: -3)
+  sketch eye_plan on eye_seat { room = rect(4.7, 2.5, corner: 0.5) }
+  eye_room = cut(eye_plan, depth: 2.6, from: -0.5)
+  left_slope = mirror(slope + eye_room, across: yz)
+
+  // slim arms for the soft nose pads
+  frame pad_seat = place(origin: [10.4, -1.4, -6], z: [-0.33, 0.92, -0.2])
+  sketch pad_arm_plan on pad_seat { outline = rect(2, 3, corner: 0.6) }
+  pad_arm = extrude(pad_arm_plan, 8.6)
+  left_pad_arm = mirror(pad_arm, across: yz)
+
+  // why: one camera in the bridge sees both hands equally well; a slim bump behind it lets the cables pass
+  sketch bump_plan on xz(0) { bump = rect(13, 8, center: [0, 14], corner: 3.4) }
+  bump = extrude(bump_plan, 1.5, down: true)
+  frame camera_axis = place(origin: [0, -thick - 0.5, 13.9], z: [0, -cos(look_down), -sin(look_down)])
+  camera_hole = hole(camera_axis, at: [0, 0], d: 6.7, depth: 4.8)
+  sketch pass_plan on xz(1.6) { pass = rect(11.4, 2.4, center: [0, 16.4], corner: 0.6) }
+  cable_pass = cut(pass_plan, depth: 2.6)
+  // a tiny light beside it shows when the camera is on
+  frame light_axis = place(origin: [6.4, -thick - 0.1, 14.6], z: [0, -1, 0])
+  light_hole = hole(light_axis, at: [0, 0], d: 1.7, depth: 2.2)
+
+  // the boards sit in these rooms, open toward the head and closed by plastic covers
+  sketch right_step on yz(s.ax + 1) { step = polygon([[1.5, s.low + 0.5], [s.seam - 5.3, s.low + 0.5], [s.seam - 5.3, s.top - 0.5], [1.5, s.top - 0.5]], corner: [0.8, 4, 2.4, 0.8]) }
+  right_cover_step = cut(right_step, depth: 3)
+  sketch right_room_plan on yz(s.out - 0.8) { room = polygon([[2.3, s.low + 0.95], [s.seam - 6.5, s.low + 0.95], [s.seam - 6.5, s.top - 0.95], [2.3, s.top - 0.95]], corner: [0.8, 1.8, 1.4, 0.8]) }
+  right_room = cut(right_room_plan, depth: s.corner_t - 0.8 - 0.8)
+  sketch left_step on yz(-s.ax - 1) { step = polygon([[1.5, s.low + 0.5], [s.seam_left - 5.3, s.low + 0.5], [s.seam_left - 5.3, s.top - 0.5], [1.5, s.top - 0.5]], corner: [0.8, 4, 2.4, 0.8]) }
+  left_cover_step = cut(left_step, depth: 1.2, from: -1.2)
+  sketch left_room_plan on yz(-s.ax - 0.8) { room = polygon([[2.3, s.low + 0.95], [s.seam_left - 6.5, s.low + 0.95], [s.seam_left - 6.5, s.top - 0.95], [2.3, s.top - 0.95]], corner: [0.8, 1.8, 1.4, 0.8]) }
+  left_room = cut(left_room_plan, depth: s.corner_t - 0.8 - 0.8)
+
+  // a plastic window in the left corner lets the radio waves out
+  sketch antenna_plan on yz(-s.ax - s.corner_t + 1) { opening = rect(34, 8.5, center: [21, s.mid], corner: 2.5) }
+  antenna_opening = cut(antenna_plan, depth: 2)
+
+  // slots for the hinge roots, with a way for the flat cable beside each
+  frame right_slot_face = place(origin: [s.pin_x, s.seam - 6.7 * cos(s.lens_tilt), s.arm_z + 6.7 * sin(s.lens_tilt)], z: [0, -cos(s.lens_tilt), sin(s.lens_tilt)], x: [1, 0, 0])
+  sketch right_slot on right_slot_face { outline = rect(2, 7.3) }
+  right_hinge_slot = cut(right_slot, depth: 6)
+  frame left_slot_face = place(origin: [-s.pin_x, s.seam_left - 6.7 * cos(s.lens_tilt), s.arm_z + 6.7 * sin(s.lens_tilt)], z: [0, -cos(s.lens_tilt), sin(s.lens_tilt)], x: [1, 0, 0])
+  sketch left_slot on left_slot_face { outline = rect(2, 7.3) }
+  left_hinge_slot = cut(left_slot, depth: 6)
+  // a groove along the back of the brow carries the cables across
+  sketch brow_plan on xz(1.6) { groove = stroke([[-61.5, 16.6], [-56, 18.65], [-14, 16.4], [14, 16.4], [56, 18.65], [61.5, 16.6]], width: 1.4) }
+  brow_groove = cut(brow_plan, depth: 3)
+
+  soft_front = fillet(edges(face.front, face.sides), 1.2)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // why: the hinges lean with the lens tilt, so the arms reach level back to the ears and still fold flat
+  frame hinge_r = place(origin: [s.pin_x, s.seam, s.arm_z], z: [0, sin(s.lens_tilt), cos(s.lens_tilt)], x: [1, 0, 0])
+  frame hinge_l = place(origin: [-s.pin_x, s.seam_left, s.arm_z], z: [0, sin(s.lens_tilt), cos(s.lens_tilt)], x: [1, 0, 0])
+  frame pin_r_top = place(origin: [s.pin_x, s.seam + 1.1 * sin(s.lens_tilt), s.arm_z + 1.1 * cos(s.lens_tilt)], z: [0, sin(s.lens_tilt), cos(s.lens_tilt)])
+  frame pin_r_low = place(origin: [s.pin_x, s.seam + -3.6 * sin(s.lens_tilt), s.arm_z + -3.6 * cos(s.lens_tilt)], z: [0, sin(s.lens_tilt), cos(s.lens_tilt)])
+  frame pin_l_top = place(origin: [-s.pin_x, s.seam_left + 1.1 * sin(s.lens_tilt), s.arm_z + 1.1 * cos(s.lens_tilt)], z: [0, sin(s.lens_tilt), cos(s.lens_tilt)])
+  frame pin_l_low = place(origin: [-s.pin_x, s.seam_left + -3.6 * sin(s.lens_tilt), s.arm_z + -3.6 * cos(s.lens_tilt)], z: [0, sin(s.lens_tilt), cos(s.lens_tilt)])
+  frame eye_end = place(origin: [12.3, 3.3, 1.6], z: [0.775, 0.62, 0.116], x: [-0.0905, -0.0724, 0.9933])
+  frame eye_end_l = place(origin: [-12.3, 3.3, 1.6], z: [-0.775, 0.62, 0.116], x: [0.0905, -0.0724, 0.9933])
+  frame pad_end = place(pad_arm.end, at: [10.4, -1.4, -6])
+  frame pad_end_l = place(left_pad_arm.pad_arm.end, at: [-10.4, -1.4, -6])
+  frame camera_seat = place(origin: [0, -thick - 0.5, 13.9], z: [0, -cos(look_down), -sin(look_down)])
+  frame light_seat = place(origin: [6.4, -thick - 0.1, 14.6], z: [0, -1, 0])
+}
