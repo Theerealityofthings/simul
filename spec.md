@@ -166,23 +166,27 @@ Simul is meant to play sound through bone and to pick up your voice through your
 
 **The light link exists.** A ready-made infrared module, pureLiFi’s [Light Antenna ONE](https://www.cnx-software.com/2023/07/14/lifi-802-11bb-wifi-standard-uses-light-for-in-room-data-transmission-up-to-224gb-s/), sends over 1 Gbit/s at 20 cm to 3 m, inside a 24° cone. Una would have to stay within about 3 m and aim at you. Simul would need light sensors on the front and on the battery tips, so the link holds when Una is behind you.
 
+**Handing over a wing.** For anything big, Una could take one of Simul’s battery tips, fill it with downloads and charge it at the same time, then hand it back. The other tip keeps the glasses running meanwhile. Each tip would need a storage chip, and its eight contacts can already carry a fast USB signal. At 100 MB a second, a 2 GB film takes about 20 seconds. Una would also carry charged spare tips, which fixes Simul’s short battery life. It doesn’t replace the infrared link for calls, messages or live maps, but it means that link can be slow and simple.
+
 **Following robots exist too.** [Beni](https://www.hackster.io/news/this-camera-robot-follows-you-anywhere-to-get-the-perfect-shot-d07ffd7c231e), a camera robot of about 1.8 kg, follows people and climbs stairs for an expected $799. It runs for about 1.5 hours on a battery.
+
+**Training it.** Much of this is open. [MuJoCo Playground](https://arxiv.org/html/2502.08844v1) trains robots to walk in simulation and is fully open source. Following one person through a crowd is still research: [Follow-Bench 2.0](https://arxiv.org/pdf/2611.32579), from November 2026, tests exactly that, and says the main models for it don’t release everything needed to retrain them. Una would run its models on board, and use the internet only for the harder thinking.
 
 What is hard:
 
 - **All day.** A battery that lasts 1.5 hours has to last 12, or be swapped or charged many times.
-- **Places a robot can’t go.** Cars, crowds, escalators, some shops, rain. The internet would stop there.
+- **Getting everywhere you go.** Una could ride in a car, if it can hop in. In a thick crowd it can be stepped on or lose sight of you. Escalators, heavy rain and shops that don’t allow it stay open.
 - **Sunlight and blocked views.** Bright sun drowns infrared light, and a coat or another person can block it.
 - **Emergency calls.** They can’t depend on a robot being nearby.
 - **Eye safety.** The infrared light points at a face, so it has to stay within published limits.
 - **Privacy.** A camera that follows you also films everyone around you. It needs a clear light, and a way to cover it.
 - **Camera height.** A robot on the floor looks up your nose. It needs a mast, or a table to stand on.
 
-**One way around the places Una can’t go** is a core that comes out. It would hold the radios, the infrared link and a battery, about the size of a pocket battery pack. It would ride in Una, and go in a pocket or clip to Tetra when Una has to stay behind. It could also be built and tested long before the robot.
+**A backup for when Una stays behind** is a core that comes out. It would hold the radios, the infrared link and a battery, about the size of a pocket battery pack. It would ride in Una, and go in a pocket or clip to Tetra when Una has to stay behind. It could also be built and tested long before the robot.
 
 Suggested order of work:
 
-1. Test the infrared link on a desk. Pass: 20 Mbit/s at 3 m, indoors and in sunlight, with no gap longer than a second while the head turns.
+1. Hand over a battery tip with a storage chip in it, and time a download. Then test the infrared link on a desk. Pass: 20 Mbit/s at 3 m, indoors and in sunlight, with no gap longer than a second while the head turns.
 2. Build the core and use it from a pocket for a week.
 3. Try the idea with a following robot from a shop.
 4. Only then design Una.
