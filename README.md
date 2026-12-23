@@ -2,9 +2,9 @@
 
 *Part of [Thee Reality of Things](https://github.com/Theerealityofthings). Nothing here is for sale or built yet.*
 
-My design for smart glasses that would be a small Linux computer by themselves: a color picture in each eye, eye tracking, and hand gestures. One day I'd like them to replace a phone.
+The approach to smart glasses Id take would be a small Linux computer by themselves: a color picture in each eye, eye tracking, and hand gestures. Ideally replacing a phone.
 
-It's also to connect people with the rest of the world. It's making it so you can use technology in a health promoting way. This form factor for technology is what I think of as the most seamless integration, while maintaining the option to separate.
+Making it so you can use technology in a health promoting way. This form factor for technology is what I think of as the most seamless integration, while maintaining the option to separate.
 
 **Status: an idea with a parts list and a 3D frame.** Nothing is built and no parts are bought.
 
