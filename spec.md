@@ -8,7 +8,7 @@ Simul is my design for smart glasses that would be a complete Linux computer, wi
 
 ## One ecosystem
 
-Simul is one of three projects under Thee Reality of Things, where I keep the plans for startups I hope to build. The shared goal is to connect people with the rest of the world, and to use technology in a way that promotes health. Each one should work alone, and they are designed to work together.
+Simul is one of three projects under Thee Reality of Things, where I keep the plans for startups I hope to build. Each one should work alone, and they are designed to work together.
 
 | Together | What it adds |
 | --- | --- |
