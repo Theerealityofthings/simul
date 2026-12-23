@@ -182,12 +182,14 @@ What is hard:
 - **Privacy.** A camera that follows you also films everyone around you. It needs a clear light, and a way to cover it.
 - **Camera height.** A robot on the floor looks up your nose. It needs a mast, or a table to stand on.
 
-**A backup for when Una stays behind** is a core that comes out. It would hold the radios, the infrared link and a battery, about the size of a pocket battery pack. It would ride in Una, and go in a pocket or clip to Tetra when Una has to stay behind. It could also be built and tested long before the robot.
+**A backup for when Una stays behind** is a core that comes out. It would hold the radios, the infrared link and a battery, about the size of a pocket battery pack. It would ride in Una, and clip to the outside of a jacket or bag, or to Tetra, when Una has to stay behind. It can’t go inside a pocket, because infrared doesn’t pass through cloth. It could also be built and tested long before the robot.
+
+**A backup radio is still open.** Live apps such as Instagram stop when the infrared link is blocked. Two ways to close the gaps: Tetra’s cable, or a weak short-range radio in the glasses that only reaches Una and only turns on when the light is blocked. It could run at around 1 mW, against up to about 200 mW for 4G.
 
 Suggested order of work:
 
 1. Hand over a battery tip with a storage chip in it, and time a download. Then test the infrared link on a desk. Pass: 20 Mbit/s at 3 m, indoors and in sunlight, with no gap longer than a second while the head turns.
-2. Build the core and use it from a pocket for a week.
+2. Build the core and wear it clipped on for a week.
 3. Try the idea with a following robot from a shop.
 4. Only then design Una.
 
