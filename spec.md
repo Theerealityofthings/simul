@@ -14,7 +14,7 @@ Simul is one of three projects under Thee Reality of Things, a startup we hope t
 | --- | --- |
 | Simul and Tetra, the keyboard | One planned cable for typing, app windows and power. Tetra brings a faster computer and a bigger battery, and Simul is its screen |
 | Eyes and thumb | You look at something and a Tetra thumb key clicks it |
-| Troter, the letter layout | The way you type on Tetra, with or without the glasses |
+| Troter, the layout generator | The program that makes Tetra’s letter layout, for typing with or without the glasses. The goal is any keyboard and any language |
 | The Tetra puck | The same mount holds Tetra on desk arms or thigh straps, so it can be worn with Simul |
 
 Design rule: a choice in one product shouldn’t block another. The connector, the software and the look are decided for all of them together.
