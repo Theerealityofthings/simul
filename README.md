@@ -1,5 +1,7 @@
 # Simul
 
+*Part of [Thee Reality of Things](https://github.com/Theerealityofthings). Nothing here is for sale or built yet.*
+
 Our design for smart glasses that would be a small Linux computer by themselves: a color picture in each eye, eye tracking, and hand gestures. One day we would like them to replace a phone.
 
 **Status: an idea with a parts list and a 3D frame.** Nothing is built and no parts are bought.
@@ -49,3 +51,5 @@ These are renders of a 3D model, not photos. The [first version](images/first-fr
 - [`spec.md`](spec.md): the full plan
 - [`frame/`](frame/): the 3D frame as part files. Its joints were checked in software for collisions, open and folding. Someone qualified should check it before anyone uses or makes it
 - [`look-and-pinch-test/`](look-and-pinch-test/): a webcam test for looking and pinching. It also needs Google's MediaPipe hand model files, which are not kept here
+
+Designed by Yves Glavtcheff with help from Claude, an AI model by Anthropic.
