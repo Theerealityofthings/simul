@@ -1,0 +1,248 @@
+# Simul prototype spec
+
+22 December 2026. **This is a plan. Nothing has been built, and most numbers are estimates or come from part datasheets.**
+
+![Design render of the frame](images/simul-front-angle.png)
+
+Simul is our design for smart glasses that would be a complete Linux computer, with a color display in each eye, eye tracking and hand gestures. Nothing is built yet. The keyboard would add speed and battery. We plan to test each part on a desk first, and only then build a wearable pair.
+
+## One ecosystem
+
+Simul is one of three projects under Thee Reality of Things, a startup we hope to build. Each one should work alone, and they are designed to work together.
+
+| Together | What it adds |
+| --- | --- |
+| Simul and Tetra, the keyboard | One planned cable for typing, app windows and power. Tetra brings a faster computer and a bigger battery, and Simul is its screen |
+| Eyes and thumb | You look at something and a Tetra thumb key clicks it |
+| Troter, the letter layout | The way you type on Tetra, with or without the glasses |
+| The Tetra puck | The same mount holds Tetra on desk arms or thigh straps, so it can be worn with Simul |
+
+Design rule: a choice in one product shouldn’t block another. The connector, the software and the look are decided for all of them together.
+
+**Tetra’s computer and battery** go inside its aluminum case, with no add-on. By our estimate from the current case, a 5 mm deeper bottom holds the computer and about 5 Wh in the left half and about 7 Wh in the right. The case would grow from 10.7 to about 16 mm, and the batteries would add about 50 g in total. The case is also the computer’s heatsink, good for about 2 W without a break. The keys keep their own direct path, so typing doesn’t wait for the computer. Mounting screws must never reach the batteries.
+
+## Targets
+
+On their own, we want the glasses to at least match the Raven Prism on computing, 3D graphics and pixels, and to add a second eye. The picture is full color by day and turns red at night. The long-term goal is to replace a phone, so the plan includes Wi-Fi, 4G and GPS. It leaves out Bluetooth and a touchpad: you would control it with your eyes, your hands or the keyboard. Runtime may be shorter.
+
+|  | Our target | Raven Prism |
+| --- | --- | --- |
+| Processor | Qualcomm QCS6490, eight cores at up to 2.7 GHz | Four cores, about 1 GHz |
+| Memory | 8 GB | 2 or 4 GB |
+| 3D graphics | OpenGL ES 3.2, Vulkan 1.3 | OpenGL ES 2.0 only |
+| Display | Both eyes | Right eye |
+| Pixels per eye | 800 × 800, full color | 720 × 720 |
+| View, corner to corner | 30° | 30° |
+| Eye tracking | Both eyes | Yes, on its own chip |
+| Hand gestures | Yes, front camera | Front camera; gestures not listed |
+| Internet | Wi-Fi 6E and 4G; no Bluetooth | To be checked |
+| Position and motion | GPS, compass, gyroscope and accelerometer | To be checked |
+| System | Debian Linux | RavenOS (Linux) |
+| Battery | 2 × 500 mAh and a spare pair | Size not published; a spare pair is included |
+| Weight | About 70 g for the first pair | Under 70 g |
+
+## How it fits together
+
+Everything needed to work alone should fit in the frame. The keyboard is optional and connects by one cable, which carries typing, app windows and power. On the glasses’ side the cable ends in a plug shaped like a battery tip and takes the left tip’s place, so the frame needs no hole for it. Files and updates come in over Wi-Fi or this cable.
+
+```mermaid
+flowchart LR
+  subgraph G["Simul glasses"]
+    FC["Front camera<br/>sees your hands"] --> LC["Linux computer<br/>QCS6490, 8 GB, motion sensor<br/>right front corner"]
+    EC["Eye cameras<br/>one per eye, infrared light"] --> LC
+    LC --> D["Two displays<br/>800 × 800 per eye<br/>full color, red at night"]
+    P["Power, 4G, Wi-Fi, GPS<br/>left front corner"] --- LC
+    B["Two batteries<br/>500 mAh, pull off to swap"] --> P
+  end
+  subgraph T["Tetra keyboard (optional)"]
+    KE["Keys<br/>typing; a thumb key clicks"]
+    FCM["Faster computer"]
+    BB["Bigger battery"]
+  end
+  T ---|"one cable: typing,<br/>app windows and power"| G
+```
+
+## Smallest and fastest parts
+
+Each part was picked for size first, then delay, then speed.
+
+| Part | Choice | Size | Why it wins |
+| --- | --- | --- | --- |
+| Main chip | Qualcomm QCS6490 | 14 × 12 mm | Smaller than the RK3562 (13.9 × 13.9 mm), with eight cores instead of four and a 12 TOPS AI part instead of 1 TOPS |
+| Memory and storage | One combined part (uMCP) | 13 × 11.5 mm | Replaces two parts and takes about half their area |
+| Eye cameras | OmniVision OG0TC1B | 1.64 × 1.64 mm | Up to 240 pictures a second, each taken in one instant |
+| Front camera | OmniVision OV9782, color | About 6.5 mm across with its lens (our estimate) | Up to 120 pictures a second, each taken in one instant |
+| Display engines | Avegant AG-30L3, full color | 0.7 cc, 1.4 g each | The smallest color engine we found with 800 × 800 pixels. At night only its red light should run |
+| Motion sensor | TDK ICM-45686, gyroscope and accelerometer in one | 2.5 × 3 × 0.81 mm | Under 1 mW, so it can stay on all the time |
+| Wi-Fi | Qualcomm WCN6750 or WCN6856 | To be checked | The two Qualcomm lists for this chip. Both also contain Bluetooth, which gets no antenna and no software |
+| GPS | u-blox MIA-M10Q | 4.5 × 4.5 × 1 mm | About 25 mW, needs no outside parts, and reads GPS, Galileo, BeiDou and GLONASS |
+| Cellular | 4G (LTE Cat 1 bis), exact modem open | 17.7 × 15.8 × 2.4 mm as a ready-made module | Up to 10 Mbit/s with one antenna. The module is too tall for the corner, so the wearable pair needs its parts laid out on our own board. It must support phone calls, and T-Mobile lists one version of the Quectel EG800Q without voice |
+| Keyboard’s computer | Radxa module with Qualcomm QCS8550 | 36 × 32 mm | About half the area of the Raspberry Pi module, which would now be slower than the glasses |
+
+The delay from moving your eyes to seeing the screen react should fall from about 60 ms to about 30 to 40 ms. For a pinch, it should fall from about 80 ms to about 45 to 50 ms. Most of the gain comes from faster cameras. These are calculations with assumed processing times, and the displays’ speed is still to be confirmed.
+
+Over the keyboard’s cable, pictures can travel uncompressed at 90 a second. In full color that needs about 2.8 Gbit/s of the 5 Gbit/s that USB 3 offers, and avoids the delay of video compression. The signal must pass eight contacts and the hinge, which is still to be tested. If it fails there, the backup is to send only the parts of the picture that change.
+
+A smaller black-and-white front camera exists, but our current hand tracker missed the hand in two of three black-and-white test photos and found all three in color.
+
+## Look, hinges and battery tips
+
+The style follows Even’s G2 and the makers of fine metal eyewear: thin metal, one clean line, no visible screws, and a hinge that is good enough to show. The arms are bare titanium strips, because the computer moved to the front corners. Size goes where nobody looks.
+
+| Dimension | Now | Room to grow |
+| --- | --- | --- |
+| Depth behind the top corners | 36 mm right, 44 mm left | A few mm more; the front hides it |
+| Battery tips behind the ears | 15.6 mm wide | To about 20 mm; hair and ears hide them |
+| Arm height | 5 mm (was 15) | To about 7 mm |
+| Arm thickness | 1.8 mm (was 7.6) | None: it shows from the front |
+| Total width | 141 mm | None: 150 mm is already a large size |
+| Rims | 2.2 to 3.2 mm | None: thin rims do the most for the look |
+
+The room to grow is our design judgment, to be checked by wearing printed mock-ups.
+
+**Eye cameras** sit inside the nose pad mounts, one per eye, and don’t show from the front.
+
+**Front camera:** one, in the center of the bridge, looking about 20° down so it sees both hands equally well. A tiny light beside it shows when it is on. The bridge is 9 mm tall there, with a 1.5 mm bump behind it, so its fit against the brow and nose needs a check on a printed mock-up.
+
+**Hinge:** a small titanium barrel on two pressed pins, with no screws. The middle stays open for the flat cable. No spring is needed, because the arm itself is a springy 1 mm titanium strip: by calculation it presses with about 2 N when opened 10 mm too far. The left hinge sits 8 mm further back than the right one, so the arms fold flat on each other, right arm first.
+
+**Battery tips:** the end of each arm slides into its battery tip, where spring contacts sit deep inside. Two magnets in the tip pull on a steel collar around the arm with about 7 N. The other tip should keep the computer running during a swap.
+
+## Fit to a relaxed eye
+
+The display is placed around the eye at rest, not around the frame.
+
+| Setting | Value | Why |
+| --- | --- | --- |
+| Waveguide to pupil | 17 mm | The distance a 30° full-color waveguide on sale is made for. It leaves about 13 mm between the lens and the eye |
+| Where the picture seems to float | 2 m away | Microsoft’s advice for its HoloLens. A weak inner lens sets the focus there, and both pictures turn in by 0.9° to match |
+| Picture size | 30° corner to corner, about 21.5° wide and tall | The eye turns only 11° to reach an edge, and there are 37 pixels per degree. At 2 m it looks like a 42-inch square screen |
+| Height | Centered 8° below straight ahead | Close to where the eyes rest. The lens tilts with it, so it faces the eye squarely |
+| Glowing area of the lens | 18.4 × 16.4 mm | The whole picture stays visible if the glasses sit up to 2.6 mm off sideways or 1.6 mm off in height |
+
+Pupil distance moves the pictures apart or together, and nose pads in a few depths set the 17 mm. Both need the wearer’s measurements. The 8° and the pupil’s travel are our picks from normal eyewear and need a test on the face.
+
+Why not bigger or smaller: at 50° the eye would turn 18° to reach the edges and sharpness would fall to 22 pixels per degree. At 20° text would be sharp, but little would fit.
+
+## Radios, GPS and motion sensing
+
+**GPS** only listens to satellites, so it needs no cellular. Maps are saved ahead over Wi-Fi, and an app such as Organic Maps can then search and give directions with no connection. A compass shows which way you face when you stand still. The magnets in the battery tips may disturb it, so that needs a test.
+
+**Wi-Fi** brings in videos, books, maps and updates, which are saved for later. Metal blocks radio waves, so the left corner has a flush plastic window on its outer side, facing away from the head, with the antennas behind it.
+
+**4G** covers texts, calls, messages, social platforms and live maps away from Wi-Fi. At 10 Mbit/s at best, video works but not at high quality. Heavy use should wait for Wi-Fi. The QCM6490 is the version of our chip with a 5G modem inside, which is the route to faster cellular later.
+
+## Replacing a phone
+
+| Phone job | Status |
+| --- | --- |
+| Internet, maps, texts, social platforms | Covered by 4G, Wi-Fi and GPS |
+| Calls, voice notes, video sound | Missing: Simul has no microphones or speakers yet, and without Bluetooth it can’t use wireless earbuds |
+| Emergency calls | Not assured until the modem and the carrier both support voice calls |
+| Android apps | Many run on Linux through Waydroid, but it can’t reach the GPS directly |
+| Banking apps and tap to pay | Banking apps often refuse to run there, and there is no payment chip |
+| A full day of battery | About 2.5 hours of light use spread over a day, or nearly 6 with one spare pair of tips (our estimate) |
+
+Keep a phone until calls, emergency calls and battery life have all been tested.
+
+**The motion sensor** sits in the right corner, which is rigid with both displays and the front camera. It lets the picture hold still in the room when the head turns: at a quick turn, a 35 ms camera delay alone would leave the picture about 7° behind. It also separates head movement from eye and hand movement, and can switch the display and cameras off when Simul is put down.
+
+## Parts and buying order
+
+Round 1 costs under $400 and answers the software questions. The displays wait for Vuzix’s reply and a passed eye-tracking test.
+
+| Round | Part | For | Price | Check before buying |
+| --- | --- | --- | --- | --- |
+| 1 | Arducam B0385 color USB camera, with the same sensor we plan to use | Hand gesture test | $60 | Its lens can be refocused by hand to arm’s length |
+| 1 | [Infrared eye camera](https://www.jeoresearch.com/eyecameras.html): GC0308, or the better JEOresearch V01 | Eye tracking test | $17 or $48 | The $17 one needs two small changes, including added infrared light |
+| 1 | [Radxa Dragon Q6A](https://docs.radxa.com/en/dragon/q6a) test board with 8 GB, or 6 GB if that is what is in stock | Runs everything on the real chip | $150 to $250 | In stock; a reviewer says the AI part so far works only with Radxa’s own Linux |
+| 2 | Display module, one eye: [1280 × 720, 30°](https://www.displaymodule.com/products/ar-module-arm-101) | Is text sharp and bright enough? | From $999 | Size, weight, video input, two-eye kit price |
+| 2, instead | Vuzix and Avegant two-eye test unit | Both eyes, already aligned | Not known; email sent December 22 | Sells to a small company? |
+| 3 | Custom boards, batteries, frame parts | First wearable pair | $2,000 to $5,000 (our estimate) | Rounds 1 and 2 passed |
+
+## Power and weight
+
+Expect about 1.4 hours with everything running. A simple screen of text, with the front camera off and the chip mostly idle, could reach about 3.5 hours in color and about 4 hours in red. The computer uses more than half the power; the second display costs about 6% of the runtime. The 1.5 W for the computer is a limit we set, not a measurement. If it needs 2 W, the full-power runtime drops to about 1.1 hours.
+
+At full power, GPS and light Wi-Fi use cost only a few minutes. Steady 4G use would cut 1.4 hours to about 1.1 with a good signal and about 45 minutes with a weak one. These figures are our estimates.
+
+| Part | Power | Weight |
+| --- | --- | --- |
+| Computer board | 1.50 W | 2 g |
+| Two displays | 0.30 W | 15 g |
+| Eye cameras and infrared lights | 0.12 W | 1 g |
+| Front camera | 0.16 W | 1 g |
+| Eye and hand software | 0.30 W | none |
+| GPS on, Wi-Fi and 4G waiting (4G sending adds 0.6 to 2 W) | 0.03 W | 1 g |
+| Losses in the power board | 0.32 W | 1 g |
+| Two 500 mAh batteries | supply 3.7 Wh | 19 g |
+| Frame, hinges, magnets, wiring | none | 30 g |
+| **Total** | **2.7 W** | **70 g** |
+
+On the keyboard’s cable, Tetra’s planned battery of about 11.6 Wh would run the glasses for about 4 hours at full power, or nearly 9 hours of light use, if Tetra’s own computer is off. Switching off the display when you look away and the front camera when no hand is raised should stretch both figures.
+
+The first 3D frame ([files](frame/)) comes to 63 g before wiring and glue, with roughly 40% resting on the nose. Its arms fold. Both displays sit in the front, so folding shouldn’t move one picture against the other.
+
+## Tests
+
+Each test has a pass mark. The marks are our starting picks and can change once we have real scores.
+
+- [ ] **Hand gestures**
+
+  Pick 20 squares by looking and pinching. Pass: 19 of 20 right first time, and no false press in 10 minutes of normal hand movement.
+- [ ] **Eye tracking**
+
+  Calibrate, then look at new points. Pass: average error of 1.5° or less, and still under 2° after 10 minutes of moving the head.
+- [ ] **Real chip**
+
+  Run the display, both trackers and a 3D app together on the QCS6490 board. Pass: 120 pictures a second for the eyes and 60 for the hand, under 50 ms from a pinch to the screen, and no more than 1.5 W for the chip and its memory.
+- [ ] **One display**
+
+  Read a terminal indoors and in outdoor shade. Pass: 20 minutes of reading without strain.
+- [ ] **Two displays**
+
+  Mount both on a stiff bar. Pass: one clear picture, no double vision, and no strain after 30 minutes.
+- [ ] **Hinge and battery tips**
+
+  Pass: 10,000 folds with the cable inside and no break, 1,000 battery swaps, and no restart during a swap.
+- [ ] **Wearable pair**
+
+  Pass: an hour on the face, no part touching skin above a comfortable temperature, and every test above repeated.
+
+## Risks and open questions
+
+The glasses slipping on the nose is the biggest threat to eye tracking. In our simulated eye, a slip of about 0.35 mm moved the gaze point by 2°, and hits on 2° buttons fell from 20 of 20 to 3 of 20. A one-second re-center brought them back to 20.
+
+- **Slip:** a snug nose fit, plus two infrared reflections per eye so the software can correct itself.
+- **Eye safety:** infrared light must stay within the published eye-exposure limits. A specialist should check it before anyone wears it for long.
+- **Heat:** 2.7 W in the front of the glasses. By our estimate the metal front can shed about 2.1 W while staying 18 °C above the room, so full power can’t run without a break. The old thick arm could shed only about 1 W, which is one reason the computer moved. A complete QCS6490 test board draws about 10 W at full speed, so the glasses must limit the chip and leave long, heavy work to the keyboard. Plastic covers sit on the skin side.
+- **Radio exposure:** a 4G antenna this close to the head is the hardest legal limit to meet. The US limit is 1.6 W/kg, and a [study of 4G glasses](https://repository.lboro.ac.uk/articles/journal_contribution/Dual-band_4G_eyewear_antenna_and_SAR_implications/9572519) went over the limits unless transmit power was lowered. An antenna specialist should design this part, and a test lab must measure it before anyone sells it.
+- **Approvals:** glasses with our own radio layout need radio certification and carrier approval before sale. Ready-made, certified modules avoid much of that for the desk tests.
+- **Alignment:** two separate display modules must stay parallel. An aligned pair from Vuzix would remove most of this risk.
+- **Computer shape:** the tightest part of the design. Ready-made QCS6490 modules are 42 × 36 mm. Ours must fit the right front corner on a 28.6 × 12.6 mm board with parts on both sides, about half the area of that module, and chip pads only 0.35 mm apart. A specialist should check that it fits before we settle the frame. If it doesn’t, the right corner has to grow.
+- **Patents:** Raven calls its magnetic, swappable battery tips patent-pending, Even patented its screwless hinge, and others hold patents on cables through hinges. A patent attorney should check our versions before we sell any.
+- **Batteries:** use cells with built-in protection, and charge only while someone is there during testing. A loose tip’s contacts must stay switched off until it is plugged in. Its magnets must be glued in for good, because swallowed magnets are dangerous, and kept away from pacemakers.
+
+Still open:
+
+- [ ] Vuzix: test units, price, video input, pictures per second, room for eye cameras
+- [ ] The wearer’s distance between pupils, head width at the temples, and prescription if any
+- [ ] Same picture in both eyes at first, or real 3D from the start?
+- [ ] Where do the microphones and speakers go?
+- [ ] Which 4G modem supports normal and emergency calls on US carriers?
+- [ ] Is one eye camera enough? Both eyes point the same way, so one should do for picking things on a screen. The second helps only with judging distance, or as a backup.
+- [ ] Can Vuzix or DigiLens set the picture 2 m away and 8° down, and run red alone at night?
+- [ ] Can we buy the combined memory part, and the Qualcomm chip with its power chips, in small numbers?
+- [ ] How does the chip’s single video link feed two displays?
+
+## Sources
+
+- Raven Prism: [developer page](https://raven.computer/developer), [software notes](https://github.com/RavenResonance/raven-framework), [weight and processor](https://itsfoss.com/news/raven-prism-linux-smart-glass/)
+- QCS6490: [Qualcomm brief](https://docs.qualcomm.com/doc/87-28733-1/87-28733-1_REV_F_QUALCOMM_QCS6490_QCM6490_Processors_Product_Brief.pdf), [speed test](https://sbcwiki.com/news/articles/radxa-dragon-q6a-full-review), [power test](https://interfacinglinux.com/2025/10/27/dragon-q6a-8-cores-of-qualcomm), [ready-made module](https://radxa.com/products/rcore/rcore-q6490/)
+- Displays: [1280 × 720 module](https://www.displaymodule.com/products/ar-module-arm-101), [Avegant engine](https://avegant.com/light-engines-for-ar-glasses/), [Avegant and Vuzix two-eye design](https://www.prnewswire.com/news-releases/avegant-and-vuzix-announce-new-lightweight-binocular-ar-reference-design-302653483.html)
+- Eye tracking: [low-cost cameras](https://www.jeoresearch.com/eyecameras.html), [camera power and infrared levels](https://arxiv.org/html/2606.03774)
+- Style, hinges and fit: [Even G2](https://www.evenrealities.com/smart-glasses), [Raven’s eye camera](https://www.techsponential.com/reports/awe2026), [Raven’s battery tips](https://www.auganix.org/ar-news-raven-resonance-raven-prism-pre-orders/), [Lindberg](https://wallpaper.com/fashion-beauty/the-timeless-design-behind-lindberg-eyewear), [Mykita](https://mykita.com/en/the-design), [30° color waveguide](https://www.digilens.com/wp-content/uploads/2025/07/DL-Crystal30-G4-v2.35.pdf), [Microsoft’s comfort advice](https://learn.microsoft.com/windows/mixed-reality/comfort), [red displays at night](https://www.cs.ubc.ca/labs/imager/tr/2009/Mantiuk_Night_Viewing)
+- Cameras: [eye sensor](https://ovt.com/wp-content/uploads/2024/07/OG0TC1B-PB-v1.0-WEB.pdf), [front sensor](https://www.ovt.com/sensors/OV9782), [front test camera](https://www.arducam.com/product/120fps-global-shutter-color-usb-camera-board-1mp-ov9782-uvc-webcam-module-with-low-distortion-m12-lens-without-microphones-for-computer-laptop-android-device-and-raspberry-pi-arducam/)
+- Memory and keyboard computer: [combined memory part](https://news.samsung.com/us/?p=46112), [QCS8550 module](https://radxa.com/products/rcore/rcore-q8550/)
+- Hand tracking: [Google MediaPipe](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker)
+- Radios and motion: [QCS6490 radio parts](https://www.qualcomm.com/products/internet-of-things/qcs6490), [GPS chip](https://www.mouser.com/datasheet/2/1025/MIA_M10_ProductSummary_UBX_21008851-3132759.pdf), [Organic Maps](https://organicmaps.app/), [motion sensor](https://invensense.tdk.com/?p=18248). Power, weight and slip figures are our own estimates and simulations.
