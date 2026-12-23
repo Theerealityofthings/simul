@@ -5,7 +5,7 @@ part "Battery lid" {
   color "#5b5956"
   made by print(process: "SLS")
   or made by injection_mold, material "PA12"
-  sketch plan on yz(s.out - s.tip_t) { outline = move(turn(rect(44, 13.9, corner: 3.9), -39.36 deg), by: [127.4, -15.75]) }
+  sketch plan on yz(s.out - s.tip_t) { outline = move(turn(rect(34.4, 17.9, corner: 3.9), -39.36 deg), by: [132.06, -16.97]) }
   lid = extrude(plan, 0.65)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

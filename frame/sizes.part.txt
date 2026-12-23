@@ -11,8 +11,8 @@ part "Sizes" {
   param corner_t: length = 5.6 in 5.6..9 "Corner thickness"
   param corner_h: length = 15 in 15..19 "Corner height"
   param seam: length = 38 in 37..46 "Right hinge behind the lenses"
-  // why: the left hinge sits 8 mm further back, which makes room for the radios and lets the arms fold flat on each other
-  let seam_left = seam + 8
+  // why: the left hinge sits 9 mm further back, which makes room for the radios and lets the arms fold flat on each other, speaker pads included
+  let seam_left = seam + 9
   let ax = temple_gap / 2
   let out = ax + corner_t
   let low = 0.5

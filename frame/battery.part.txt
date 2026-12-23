@@ -5,7 +5,7 @@ part "Battery" {
   mass 9.5 g
   color "#8f9aa8"
   bought
-  sketch plan on yz(s.out - s.tip_t + 0.7) { outline = move(turn(rect(42, 13, corner: 1.5), -39.36 deg), by: [127.23, -15.61]) }
+  sketch plan on yz(s.out - s.tip_t + 0.7) { outline = move(turn(rect(32.8, 16.8, corner: 1.5), -39.36 deg), by: [132.06, -16.97]) }
   cell = extrude(plan, 6.2)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

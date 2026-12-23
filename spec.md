@@ -39,7 +39,7 @@ On their own, I want the glasses to at least match the Raven Prism on computing,
 | Position and motion | GPS, compass, gyroscope and accelerometer | To be checked |
 | System | Debian Linux | RavenOS (Linux) |
 | Battery | 2 × 500 mAh and a spare pair | Size not published; a spare pair is included |
-| Weight | About 70 g for the first pair | Under 70 g |
+| Weight | About 75 g for the first pair | Under 70 g |
 
 ## How it fits together
 
@@ -91,8 +91,8 @@ The style follows Even’s G2 and the makers of fine metal eyewear: thin metal, 
 
 | Dimension | Now | Room to grow |
 | --- | --- | --- |
-| Depth behind the top corners | 36 mm right, 44 mm left | A few mm more; the front hides it |
-| Battery tips behind the ears | 15.6 mm wide | To about 20 mm; hair and ears hide them |
+| Depth behind the top corners | 36 mm right, 45 mm left | A few mm more; the front hides it |
+| Battery tips behind the ears | 19.6 mm wide (was 15.6), for the speakers | None left: about 20 mm is the most that hair and ears hide |
 | Arm height | 5 mm (was 15) | To about 7 mm |
 | Arm thickness | 1.8 mm (was 7.6) | None: it shows from the front |
 | Total width | 141 mm | None: 150 mm is already a large size |
@@ -104,7 +104,7 @@ The room to grow is my design judgment, to be checked by wearing printed mock-up
 
 **Front camera:** one, in the center of the bridge, looking about 20° down so it sees both hands equally well. A tiny light beside it shows when it is on. The bridge is 9 mm tall there, with a 1.5 mm bump behind it, so its fit against the brow and nose needs a check on a printed mock-up.
 
-**Hinge:** a small titanium barrel on two pressed pins, with no screws. The middle stays open for the flat cable. No spring is needed, because the arm itself is a springy 1 mm titanium strip: by calculation it presses with about 2 N when opened 10 mm too far. The left hinge sits 8 mm further back than the right one, so the arms fold flat on each other, right arm first.
+**Hinge:** a small titanium barrel on two pressed pins, with no screws. The middle stays open for the flat cable. No spring is needed, because the arm itself is a springy 1 mm titanium strip: by calculation it presses with about 2 N when opened 10 mm too far. The left hinge sits 9 mm further back than the right one, so the arms fold flat on each other, right arm first.
 
 **Battery tips:** the end of each arm slides into its battery tip, where spring contacts sit deep inside. Two magnets in the tip pull on a steel collar around the arm with about 7 N. The other tip should keep the computer running during a swap.
 
@@ -124,6 +124,27 @@ Pupil distance moves the pictures apart or together, and nose pads in a few dept
 
 Why not bigger or smaller: at 50° the eye would turn 18° to reach the edges and sharpness would fall to 22 pixels per degree. At 20° text would be sharp, but little would fit.
 
+## Sound and voice
+
+Simul is meant to play sound through bone and to pick up your voice through your nose, with ordinary microphones beside it. The arms stay as thin as before.
+
+![Where the sound parts sit, seen from below and behind](images/simul-sound.png)
+
+| Part | Where | Choice | Why there |
+| --- | --- | --- | --- |
+| Two bone speakers | In the battery tips, pressing on the bone behind each ear | A small 12.6 × 6 × 4 mm type; exact part open | The tip is already thick there and hidden by the ear. The speaker lies crosswise and the tip is 4 mm wider, so the battery stays at 500 mAh |
+| Two amplifiers | On a tiny board behind each speaker | [MAX98357A](https://www.analog.com/en/products/max98357a.html), 1.3 × 1.4 mm | It takes digital sound and draws its power straight from the tip’s own battery |
+| Voice sensor | Inside one nose pad, in soft silicone | [Syntiant V2S200D](https://www.mouser.in/new/knowles/knowles-v2s200d-vibration-sensor/), 3.3 × 2.3 × 0.9 mm | It feels your voice through the nose and ignores most noise around you. Sony’s research lab put [the same sensor in a nose pad](https://arxiv.org/abs/2603.10324) |
+| Two microphones | In the bridge, each behind a 0.8 mm hole | Any 3.5 × 2.65 × 1 mm digital type | They add the clear sound that the voice sensor misses |
+
+**How loud it can get is the open question.** Google Glass had its bone speaker in this same place, and [Consumer Reports](https://www.consumerreports.org/cro/magazine/2014/10/what-you-need-to-know-about-google-glass/index.htm) found it fine for calls in a quiet place but hard to hear in noise. By my estimate a speaker this small can carry speech from about 500 Hz up, at the loudness of normal conversation. There would be almost no bass, so music will sound thin.
+
+**The backup spot is right in front of the ear.** One [study of 21 people](https://pmc.ncbi.nlm.nih.gov/articles/PMC10126703/) found it 15 to 35 dB more sensitive than behind the ear, which is a lot. It would need a small pad hanging below each arm, where people can see it. That is why both spots get tested before any part is chosen.
+
+- **Vibration:** each speaker sits in a soft pad that stands 1 mm proud, so it should shake the bone more than the frame. A shaking frame could blur the picture and the eye cameras, and the voice sensor would hear it as an echo. Software has to remove what is left.
+- **Contacts:** the sound signal uses three of the eight contacts in each tip. With Tetra’s cable in the left tip’s place, only the right speaker plays, unless the plug gets a speaker of its own.
+- **Power:** I set a limit of 0.1 W for sound. That would take simple reading from about 3.5 to 3.2 hours while it plays.
+
 ## Radios, GPS and motion sensing
 
 **GPS** only listens to satellites, so it needs no cellular. Maps are saved ahead over Wi-Fi, and an app such as Organic Maps can then search and give directions with no connection. A compass shows which way you face when you stand still. The magnets in the battery tips may disturb it, so that needs a test.
@@ -132,12 +153,48 @@ Why not bigger or smaller: at 50° the eye would turn 18° to reach the edges an
 
 **4G** covers texts, calls, messages, social platforms and live maps away from Wi-Fi. At 10 Mbit/s at best, video works but not at high quality. Heavy use should wait for Wi-Fi. The QCM6490 is the version of this chip with a 5G modem inside, which is the route to faster cellular later.
 
+## Una, the robot
+
+**This is an idea. Nothing is designed yet.** Una would be a small robot that follows you through the day. It would carry the 4G and Wi-Fi, and pass data to Simul with infrared light. On a video call, Una would be the camera that shows you.
+
+| What it would change | Why it matters |
+| --- | --- |
+| No 4G or Wi-Fi transmitter on the head | The legal limit for a radio this close to the head is the hardest one in this plan to meet. Una takes it away |
+| Less heat and battery use in the glasses | Sending on 4G costs 0.6 to 2 W, against 2.7 W for everything else at full power |
+| A freer left corner | The modem, its amplifier and the antenna window could go. GPS can stay, because it only listens |
+| Video calls that show your face | Cameras on glasses can’t see the person wearing them |
+
+**The light link exists.** A ready-made infrared module, pureLiFi’s [Light Antenna ONE](https://www.cnx-software.com/2023/07/14/lifi-802-11bb-wifi-standard-uses-light-for-in-room-data-transmission-up-to-224gb-s/), sends over 1 Gbit/s at 20 cm to 3 m, inside a 24° cone. Una would have to stay within about 3 m and aim at you. Simul would need light sensors on the front and on the battery tips, so the link holds when Una is behind you.
+
+**Following robots exist too.** [Beni](https://www.hackster.io/news/this-camera-robot-follows-you-anywhere-to-get-the-perfect-shot-d07ffd7c231e), a camera robot of about 1.8 kg, follows people and climbs stairs for an expected $799. It runs for about 1.5 hours on a battery.
+
+What is hard:
+
+- **All day.** A battery that lasts 1.5 hours has to last 12, or be swapped or charged many times.
+- **Places a robot can’t go.** Cars, crowds, escalators, some shops, rain. The internet would stop there.
+- **Sunlight and blocked views.** Bright sun drowns infrared light, and a coat or another person can block it.
+- **Emergency calls.** They can’t depend on a robot being nearby.
+- **Eye safety.** The infrared light points at a face, so it has to stay within published limits.
+- **Privacy.** A camera that follows you also films everyone around you. It needs a clear light, and a way to cover it.
+- **Camera height.** A robot on the floor looks up your nose. It needs a mast, or a table to stand on.
+
+**One way around the places Una can’t go** is a core that comes out. It would hold the radios, the infrared link and a battery, about the size of a pocket battery pack. It would ride in Una, and go in a pocket or clip to Tetra when Una has to stay behind. It could also be built and tested long before the robot.
+
+Suggested order of work:
+
+1. Test the infrared link on a desk. Pass: 20 Mbit/s at 3 m, indoors and in sunlight, with no gap longer than a second while the head turns.
+2. Build the core and use it from a pocket for a week.
+3. Try the idea with a following robot from a shop.
+4. Only then design Una.
+
+Until step 1 passes, 4G and Wi-Fi stay in Simul’s design.
+
 ## Replacing a phone
 
 | Phone job | Status |
 | --- | --- |
 | Internet, maps, texts, social platforms | Covered by 4G, Wi-Fi and GPS |
-| Calls, voice notes, video sound | Missing: Simul has no microphones or speakers yet, and without Bluetooth it can’t use wireless earbuds |
+| Calls, voice notes, video sound | Speakers and microphones are in the design, untested. Without Bluetooth it can’t use wireless earbuds |
 | Emergency calls | Not assured until the modem and the carrier both support voice calls |
 | Android apps | Many run on Linux through Waydroid, but it can’t reach the GPS directly |
 | Banking apps and tap to pay | Banking apps often refuse to run there, and there is no payment chip |
@@ -156,6 +213,7 @@ Round 1 costs under $400 and answers the software questions. The displays wait f
 | 1 | Arducam B0385 color USB camera, with the same sensor I plan to use | Hand gesture test | $60 | Its lens can be refocused by hand to arm’s length |
 | 1 | [Infrared eye camera](https://www.jeoresearch.com/eyecameras.html): GC0308, or the better JEOresearch V01 | Eye tracking test | $17 or $48 | The $17 one needs two small changes, including added infrared light |
 | 1 | [Radxa Dragon Q6A](https://docs.radxa.com/en/dragon/q6a) test board with 8 GB, or 6 GB if that is what is in stock | Runs everything on the real chip | $150 to $250 | In stock; a reviewer says the AI part so far works only with Radxa’s own Linux |
+| 1 | Two [bone transducers](https://www.adafruit.com/product/1674), larger than the final part | Behind the ear or in front of it? | $9 each | Needs any small amplifier. Start at low volume |
 | 2 | Display module, one eye: [1280 × 720, 30°](https://www.displaymodule.com/products/ar-module-arm-101) | Is text sharp and bright enough? | From $999 | Size, weight, video input, two-eye kit price |
 | 2, instead | Vuzix and Avegant two-eye test unit | Both eyes, already aligned | Not known; email sent December 22 | Sells to a small company? |
 | 3 | Custom boards, batteries, frame parts | First wearable pair | $2,000 to $5,000 (my estimate) | Rounds 1 and 2 passed |
@@ -175,13 +233,14 @@ At full power, GPS and light Wi-Fi use cost only a few minutes. Steady 4G use wo
 | Eye and hand software | 0.30 W | none |
 | GPS on, Wi-Fi and 4G waiting (4G sending adds 0.6 to 2 W) | 0.03 W | 1 g |
 | Losses in the power board | 0.32 W | 1 g |
+| Speakers and microphones, while in use | 0.10 W more | 5 g |
 | Two 500 mAh batteries | supply 3.7 Wh | 19 g |
 | Frame, hinges, magnets, wiring | none | 30 g |
-| **Total** | **2.7 W** | **70 g** |
+| **Total** | **2.7 W**, or 2.8 W with sound | **75 g** |
 
 On the keyboard’s cable, Tetra’s planned battery of about 11.6 Wh would run the glasses for about 4 hours at full power, or nearly 9 hours of light use, if Tetra’s own computer is off. Switching off the display when you look away and the front camera when no hand is raised should stretch both figures.
 
-The first 3D frame ([files](frame/)) comes to 63 g before wiring and glue, with roughly 40% resting on the nose. Its arms fold. Both displays sit in the front, so folding shouldn’t move one picture against the other.
+The first 3D frame ([files](frame/)) comes to 69 g before wiring and glue, with roughly 40% resting on the nose. Its arms fold. Both displays sit in the front, so folding shouldn’t move one picture against the other.
 
 ## Tests
 
@@ -199,6 +258,12 @@ Each test has a pass mark. The marks are my starting picks and can change once I
 - [ ] **One display**
 
   Read a terminal indoors and in outdoor shade. Pass: 20 minutes of reading without strain.
+- [ ] **Sound**
+
+  Hold a bone speaker behind the ear, then in front of it, with about 2 N. Pass: every word of a call understood in a quiet room, 9 of 10 beside a busy street, and nothing understood by someone 1 m away.
+- [ ] **Voice**
+
+  Talk through the nose sensor and one microphone with the speakers playing. Pass: 19 of 20 commands right beside a busy street, and no echo for the other person.
 - [ ] **Two displays**
 
   Mount both on a stiff bar. Pass: one clear picture, no double vision, and no strain after 30 minutes.
@@ -220,7 +285,7 @@ The glasses slipping on the nose is the biggest threat to eye tracking. In my si
 - **Approvals:** glasses with my own radio layout need radio certification and carrier approval before sale. Ready-made, certified modules avoid much of that for the desk tests.
 - **Alignment:** two separate display modules must stay parallel. An aligned pair from Vuzix would remove most of this risk.
 - **Computer shape:** the tightest part of the design. Ready-made QCS6490 modules are 42 × 36 mm. Mine must fit the right front corner on a 28.6 × 12.6 mm board with parts on both sides, about half the area of that module, and chip pads only 0.35 mm apart. A specialist should check that it fits before I settle the frame. If it doesn’t, the right corner has to grow.
-- **Patents:** Raven calls its magnetic, swappable battery tips patent-pending, Even patented its screwless hinge, and others hold patents on cables through hinges. A patent attorney should check my versions before I sell any.
+- **Patents:** Raven calls its magnetic, swappable battery tips patent-pending, Even patented its screwless hinge, others hold patents on cables through hinges, and Google has patents on glasses with a [bone speaker behind the ear](https://patents.google.com/patent/US9031273). A patent attorney should check my versions before I sell any.
 - **Batteries:** use cells with built-in protection, and charge only while someone is there during testing. A loose tip’s contacts must stay switched off until it is plugged in. Its magnets must be glued in for good, because swallowed magnets are dangerous, and kept away from pacemakers.
 
 Still open:
@@ -228,7 +293,8 @@ Still open:
 - [ ] Vuzix: test units, price, video input, pictures per second, room for eye cameras
 - [ ] The wearer’s distance between pupils, head width at the temples, and prescription if any
 - [ ] Same picture in both eyes at first, or real 3D from the start?
-- [ ] Where do the microphones and speakers go?
+- [ ] Are the bone speakers behind the ear loud enough, or do they have to go in front of it?
+- [ ] Does Una take over 4G and Wi-Fi, so they can leave the glasses?
 - [ ] Which 4G modem supports normal and emergency calls on US carriers?
 - [ ] Is one eye camera enough? Both eyes point the same way, so one should do for picking things on a screen. The second helps only with judging distance, or as a backup.
 - [ ] Can Vuzix or DigiLens set the picture 2 m away and 8° down, and run red alone at night?
@@ -244,5 +310,7 @@ Still open:
 - Style, hinges and fit: [Even G2](https://www.evenrealities.com/smart-glasses), [Raven’s eye camera](https://www.techsponential.com/reports/awe2026), [Raven’s battery tips](https://www.auganix.org/ar-news-raven-resonance-raven-prism-pre-orders/), [Lindberg](https://wallpaper.com/fashion-beauty/the-timeless-design-behind-lindberg-eyewear), [Mykita](https://mykita.com/en/the-design), [30° color waveguide](https://www.digilens.com/wp-content/uploads/2025/07/DL-Crystal30-G4-v2.35.pdf), [Microsoft’s comfort advice](https://learn.microsoft.com/windows/mixed-reality/comfort), [red displays at night](https://www.cs.ubc.ca/labs/imager/tr/2009/Mantiuk_Night_Viewing)
 - Cameras: [eye sensor](https://ovt.com/wp-content/uploads/2024/07/OG0TC1B-PB-v1.0-WEB.pdf), [front sensor](https://www.ovt.com/sensors/OV9782), [front test camera](https://www.arducam.com/product/120fps-global-shutter-color-usb-camera-board-1mp-ov9782-uvc-webcam-module-with-low-distortion-m12-lens-without-microphones-for-computer-laptop-android-device-and-raspberry-pi-arducam/)
 - Memory and keyboard computer: [combined memory part](https://news.samsung.com/us/?p=46112), [QCS8550 module](https://radxa.com/products/rcore/rcore-q8550/)
+- Sound: [behind the ear against in front of it](https://pmc.ncbi.nlm.nih.gov/articles/PMC10126703/), [temple, bone behind the ear and jaw joint compared](https://pmc.ncbi.nlm.nih.gov/articles/PMC9537495), [voice sensor in a nose pad](https://arxiv.org/abs/2603.10324)
+- Una: [infrared module](https://www.cnx-software.com/2023/07/14/lifi-802-11bb-wifi-standard-uses-light-for-in-room-data-transmission-up-to-224gb-s/), [Beni’s battery life](https://newatlas.com/consumer-tech/mondo-beni-robot-action-cam/)
 - Hand tracking: [Google MediaPipe](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker)
 - Radios and motion: [QCS6490 radio parts](https://www.qualcomm.com/products/internet-of-things/qcs6490), [GPS chip](https://www.mouser.com/datasheet/2/1025/MIA_M10_ProductSummary_UBX_21008851-3132759.pdf), [Organic Maps](https://organicmaps.app/), [motion sensor](https://invensense.tdk.com/?p=18248). Power, weight and slip figures are my own estimates and simulations.

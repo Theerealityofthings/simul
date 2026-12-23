@@ -65,6 +65,18 @@ part "Front frame" {
   eye_room = cut(eye_plan, depth: 2.6, from: -0.5)
   left_slope = mirror(slope + eye_room, across: yz)
 
+  // why: two ordinary microphones in the bridge, each behind a small hole; they add the clear sound that the nose sensor lacks
+  sketch mic_plan on xz(1.7) {
+    room = rect(2.9, 3.8, center: [9.4, 12.6], corner: 0.3)
+    outline = room + mirror(room, across: y)
+  }
+  mic_rooms = cut(mic_plan, depth: 2.6)
+  sketch port_plan on xz(thick + 0.5) {
+    port = circle(d: 0.8, center: [9.4, 12.6])
+    outline = port + mirror(port, across: y)
+  }
+  mic_ports = cut(port_plan, depth: thick)
+
   // slim arms for the soft nose pads
   frame pad_seat = place(origin: [10.4, -1.4, -6], z: [-0.33, 0.92, -0.2])
   sketch pad_arm_plan on pad_seat { outline = rect(2, 3, corner: 0.6) }

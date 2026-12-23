@@ -1,0 +1,10 @@
+partdown 2
+part "Voice sensor" {
+  // rough: 3.3 x 2.3 x 0.93 mm, the size of Syntiant's V2S200D; it feels your voice through the nose
+  material "Mixed" (density: 0.002 g/mm3)
+  color "#d9a441"
+  bought
+  sketch plan on xy { outline = rect(2.3, 3.3, corner: 0.2) }
+  body = extrude(plan, 0.93)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

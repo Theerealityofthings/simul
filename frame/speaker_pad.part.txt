@@ -1,0 +1,14 @@
+partdown 2
+part "Speaker pad" {
+  use s = part("sizes.part")
+  material "Silicone" (density: 0.00115 g/mm3)
+  color "#a5a29e"
+  made by injection_mold
+  // why: it stands 1 mm proud, so the bone feels the speaker first and the frame shakes as little as possible
+  sketch rim_plan on yz(s.out - s.tip_t + 0.7) { rim = move(turn(rect(9, 15.8, corner: 1.9), -39.36 deg), by: [114.78, -3.34]) }
+  rim = extrude(rim_plan, 0.7, down: true)
+  sketch dome_plan on rim.left { dome = move(turn(rect(7, 13.4, corner: 2.5), 39.36 deg), by: [-114.78, -3.34]) }
+  dome = extrude(dome_plan, 1)
+  soft = fillet(edges(dome.end, dome.sides), 0.8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

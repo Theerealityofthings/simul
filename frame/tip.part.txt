@@ -5,8 +5,9 @@ part "Battery tip" {
   color "#4f4d4b"
   made by print(process: "SLS")
   or made by injection_mold, material "PA12"
-  // the part behind the ear: a slim nose that grows into the battery
-  sketch side_plan on yz(s.out - s.tip_t) { outline = polygon([[104.13, 10.45], [115.63, 3.99], [150.03, -24.23], [140.14, -36.28], [105.74, -8.07], [97.15, 1.95]], corner: [0.6, 14, 4.5, 4.5, 14, 0.6]) }
+  // the part behind the ear: a slim nose, then the speaker that presses on the bone, then the battery
+  // why: 4 mm wider than before, away from the ear, so the speaker costs no battery
+  sketch side_plan on yz(s.out - s.tip_t) { outline = polygon([[104.13, 10.45], [118.17, 7.08], [152.57, -21.14], [140.14, -36.28], [105.74, -8.07], [97.15, 1.95]], corner: [0.6, 14, 4.5, 4.5, 14, 0.6]) }
   body = extrude(side_plan, s.tip_t)
   frame taper_view = place(origin: [s.pin_x, s.tip_y, s.tip_z], z: [0, 0.634, 0.773], x: [1, 0, 0])
   // the nose is thin where it meets the arm and thickens only toward the head
@@ -21,10 +22,17 @@ part "Battery tip" {
   sketch magnet_plan on joint_face { magnets = repeat(rect(3.1, 1.9), at: [[0, 3.95], [0, -3.95]]) }
   magnet_pockets = cut(magnet_plan, depth: 3.4, from: -0.4)
 
+  // room for the bone speaker, crosswise and as close to the ear as the tip allows, open toward the head
+  sketch speaker_plan on yz(s.out - 1) { room = move(turn(rect(7.4, 14.2, corner: 1), -39.36 deg), by: [114.78, -3.34]) }
+  speaker_bay = cut(speaker_plan, depth: 7)
+  // a shallow step holds the edge of the soft pad
+  sketch pad_plan on yz(s.out - s.tip_t + 1) { step = move(turn(rect(9.2, 16, corner: 2), -39.36 deg), by: [114.78, -3.34]) }
+  pad_step = cut(pad_plan, depth: 3)
+
   // room for the battery and its protection circuit, closed by a lid
-  sketch cell_plan on yz(s.out - 0.65) { outline = move(turn(rect(43, 13.3, corner: 1.5), -39.36 deg), by: [127.23, -15.61]) }
+  sketch cell_plan on yz(s.out - 0.65) { outline = move(turn(rect(33.8, 17.3, corner: 1.5), -39.36 deg), by: [132.06, -16.97]) }
   cell_bay = cut(cell_plan, depth: 6.6)
-  sketch lid_plan on yz(s.out - s.tip_t + 0.7) { outline = move(turn(rect(44.2, 14.1, corner: 4), -39.36 deg), by: [127.4, -15.75]) }
+  sketch lid_plan on yz(s.out - s.tip_t + 0.7) { outline = move(turn(rect(34.6, 18.1, corner: 4), -39.36 deg), by: [132.06, -16.97]) }
   lid_step = cut(lid_plan, depth: 3)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame magnet_seat = place(origin: [s.pin_x, s.tip_y, s.tip_z], z: [0, -0.773, 0.634], x: [1, 0, 0])

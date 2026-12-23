@@ -20,10 +20,11 @@ It's also to connect people with the rest of the world. It's making it so you ca
 | Control | Look at something and pinch, or press a Tetra key. No touchpad |
 | Cameras | One in the bridge for your hands, one small one per eye |
 | Radios | Wi-Fi, 4G and GPS. No Bluetooth |
+| Sound | Bone speakers in the battery tips, a voice sensor in a nose pad, two microphones in the bridge |
 | Motion | Gyroscope and accelerometer in one chip |
 | Batteries | Two 500 mAh tips that pull off the ends of the arms |
 | Running time | Estimated 1.4 hours with everything on, about 3.5 hours of simple reading |
-| Weight | Estimated 70 g |
+| Weight | Estimated 75 g |
 
 The [full spec](spec.md) has every part, the reasons, the tests with pass marks, the risks and the sources.
 
@@ -38,15 +39,22 @@ The [full spec](spec.md) has every part, the reasons, the tests with pass marks,
 | ![Folded](images/simul-folded.png) | ![Battery tip sliding off](images/simul-battery-tip.png) |
 | Folded, right arm first | A battery tip sliding off its arm |
 
+![Where the sound parts sit](images/simul-sound.png)
+
 These are renders of a 3D model, not photos. The [first version](images/first-frame-idea.png) had thick arms with the computer inside. Moving it to the front corners let the arms shrink from 15 to 5 mm tall.
+
+## Una, the robot
+
+An idea I want to test: a small robot named Una that follows you, carries the 4G and Wi-Fi, and sends data to the glasses with infrared light. No transmitter would sit on your head, and Una could be the camera for video calls. The [spec](spec.md#una-the-robot) has what exists already, what is hard and the first test.
 
 ## What I know is hard
 
 - **Slipping.** In my simulation, a slip of a third of a millimeter on the nose moved the gaze point by 2°. That is enough to miss a button.
 - **Heat.** Full power is about 2.7 W. I estimate the front can shed about 2.1 W before it gets too warm.
+- **Loud enough sound.** Bone speakers behind the ear are quiet and have almost no bass. In front of the ear is louder, but shows.
 - **Radio next to the head.** 4G has strict exposure limits and needs a specialist and a test lab.
 - **Fitting the computer.** The board has about half the area of ready-made modules with the same chip.
-- **Replacing a phone.** There are no microphones or speakers in the design yet, and calls, emergency calls and banking apps are unsolved. Keep your phone.
+- **Replacing a phone.** Speakers and microphones are in the design but untested, and calls, emergency calls and banking apps are unsolved. Keep your phone.
 
 ## Files
 

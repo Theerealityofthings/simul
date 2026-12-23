@@ -1,0 +1,11 @@
+partdown 2
+part "Microphone" {
+  // rough: a 3.5 x 2.65 x 1 mm digital microphone that listens through a hole in the front
+  material "Mixed" (density: 0.002 g/mm3)
+  color "#c9ccd0"
+  bought
+  param place_x: length = 9.4 in -12..12 "Place across the bridge"
+  sketch plan on xz(1.6) { outline = rect(2.65, 3.5, center: [place_x, 12.6], corner: 0.2) }
+  body = extrude(plan, 0.98, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

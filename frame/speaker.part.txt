@@ -1,0 +1,17 @@
+partdown 2
+part "Bone speaker" {
+  use s = part("sizes.part")
+  // rough: the size of the small 12.6 x 6 x 4 mm modules on sale; its weight is a guess
+  mass 1.5 g
+  color "#9a8f7d"
+  bought
+  // it lies crosswise in the battery tip and shakes toward the bone behind the ear
+  sketch plan on yz(s.out - s.tip_t + 0.7) { outline = move(turn(rect(6, 12.6, corner: 1), -39.36 deg), by: [114.78, -3.34]) }
+  body = extrude(plan, 4)
+  // its amplifier sits on a tiny board on the outer side, so the sound signal arrives digital
+  sketch board_plan on yz(s.out - s.tip_t + 4.7) { outline = move(turn(rect(6, 9, corner: 0.5), -39.36 deg), by: [114.78, -3.34]) }
+  board = extrude(board_plan, 0.6)
+  sketch chip_plan on yz(s.out - s.tip_t + 5.2) { chip = move(turn(rect(1.4, 1.5), -39.36 deg), by: [114.78, -3.34]) }
+  chip = extrude(chip_plan, 0.74)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

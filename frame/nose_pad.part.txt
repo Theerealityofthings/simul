@@ -5,6 +5,11 @@ part "Nose pad" {
   bought
   sketch plan on xy { outline = ellipse(7, 12.5) }
   pad = extrude(plan, 2.6)
+  // why: the voice sensor sits in the silicone, which keeps the frame's own shaking away from it
+  param sensor: count = 1 in 0..1 "Voice sensor: 1 yes, 0 no"
+  sketch sensor_plan on xy { room = rect(2.5, 3.5, corner: 0.3) }
+  room = cut(sensor_plan, depth: 2.2, from: -1.15)
   soft = fillet(edges(pad.top, pad.sides), 1)
   frame foot = place(pad.bottom, at: [0, 0])
+  frame sensor_seat = place(origin: [0, 0, 0.1], z: [0, 0, 1])
 }
