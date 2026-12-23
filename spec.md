@@ -186,6 +186,8 @@ What is hard:
 
 **A backup radio is still open.** Live apps such as Instagram stop when the infrared link is blocked. Two ways to close the gaps: Tetra’s cable, or a weak short-range radio in the glasses that only reaches Una and only turns on when the light is blocked. It could run at around 1 mW, against up to about 200 mW for 4G.
 
+**Radio in short bursts.** The backup radio would load as much as it can at full speed, then switch off until more is needed. At 100 Mbit/s, ten minutes of video at 2.5 Mbit/s loads in about 15 seconds, so the radio is on 2.5% of the time. A tap that needs something new switches it on for a moment. Una stays online and collects what comes in between bursts. Calls can’t load ahead, so they go over infrared first.
+
 Suggested order of work:
 
 1. Hand over a battery tip with a storage chip in it, and time a download. Then test the infrared link on a desk. Pass: 20 Mbit/s at 3 m, indoors and in sunlight, with no gap longer than a second while the head turns.
