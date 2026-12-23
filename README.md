@@ -4,7 +4,7 @@
 
 My design for smart glasses that would be a small Linux computer by themselves: a color picture in each eye, eye tracking, and hand gestures. One day I'd like them to replace a phone.
 
-The aim is to stay connected with the rest of the world while looking up at it: eyes relaxed, head up, and free to move, instead of bent over a screen.
+The goal is to connect people with the rest of the world and to use technology in a way that promotes health. Glasses are the form factor I think of as the most seamless integration, while still having the option to separate: you can take them off.
 
 **Status: an idea with a parts list and a 3D frame.** Nothing is built and no parts are bought.
 
