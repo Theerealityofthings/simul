@@ -195,6 +195,8 @@ Suggested order of work:
 3. Try the idea with a following robot from a shop.
 4. Only then design Una.
 
+**Before Una exists:** the cellular modem could live in Tetra. Its aluminum bottom faces the thighs and already blocks radio waves, so no extra shield is needed. The antennas would sit behind a plastic window on the outer edge, away from the body and the hands. Tetra’s cable then gives the glasses internet with every radio in them off. Without the cable, they use the weak Wi-Fi. Still to check: whether the modem disturbs the magnetic key sensors, and how much battery room it takes.
+
 **Decided on 22 December:** the 4G goes to Una. Simul keeps only a weak short-range Wi-Fi radio that reaches Una. It is off, turns on when you click something, loads all of it, and turns off again. There is no Bluetooth. The parts and power tables on this page still show the 4G modem, until the link to Una passes its test.
 
 ## Replacing a phone
