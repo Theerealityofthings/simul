@@ -195,7 +195,7 @@ Suggested order of work:
 3. Try the idea with a following robot from a shop.
 4. Only then design Una.
 
-Until step 1 passes, 4G and Wi-Fi stay in Simul’s design.
+**Decided on 22 December:** the 4G goes to Una. Simul keeps only a weak short-range Wi-Fi radio that reaches Una. It is off, turns on when you click something, loads all of it, and turns off again. There is no Bluetooth. The parts and power tables on this page still show the 4G modem, until the link to Una passes its test.
 
 ## Replacing a phone
 

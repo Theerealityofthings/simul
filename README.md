@@ -19,7 +19,7 @@ It's also to connect people with the rest of the world. It's making it so you ca
 | Comfort | Picture 2 m away and 8° below straight ahead, where relaxed eyes tend to rest |
 | Control | Look at something and pinch, or press a Tetra key. No touchpad |
 | Cameras | One in the bridge for your hands, one small one per eye |
-| Radios | Wi-Fi, 4G and GPS. No Bluetooth |
+| Radios | GPS, which only listens, and a weak Wi-Fi radio that is off until you click something. 4G goes to Una. No Bluetooth |
 | Sound | Bone speakers in the battery tips, a voice sensor in a nose pad, two microphones in the bridge |
 | Motion | Gyroscope and accelerometer in one chip |
 | Batteries | Two 500 mAh tips that pull off the ends of the arms |
