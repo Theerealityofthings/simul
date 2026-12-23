@@ -48,11 +48,16 @@ These are renders of a 3D model, not photos. The [first version](images/first-fr
 
 An idea I want to test: a small robot named Una that follows you, carries the cellular and Wi-Fi, and sends data to the glasses with infrared light. No transmitter would sit on your head, and Una could be the camera for video calls. The [spec](spec.md#una-the-robot) has what exists already, what is hard and the first test.
 
+## Keeping the radio away from your head
+
+The 5G is off until you click something. Its antenna sits in the front corner, the farthest spot from the head, with a thin copper shield behind it. In my first simple computer model, that cut the share of the signal that ends up in the head from about 26% to 9% at 3.5 GHz. It isn't measured on anything real yet. The [spec](spec.md#5g-in-the-glasses-shielded-from-the-head) has the details and what is still hard.
+
 ## What I know is hard
 
 - **Slipping.** In my simulation, a slip of a third of a millimeter on the nose moved the gaze point by 2°. That is enough to miss a button.
 - **Heat.** Full power is about 2.7 W. I estimate the front can shed about 2.1 W before it gets too warm.
 - **Loud enough sound.** Bone speakers behind the ear are quiet and have almost no bass. In front of the ear is louder, but shows.
+- **Flicker.** The planned color display flashes red, green and blue one after another. Dimming by current helps, but only a one-color mode can have fully constant light.
 - **Radio next to the head.** 5G has strict exposure limits and needs a specialist and a test lab.
 - **Fitting the computer.** The board has about half the area of ready-made modules with the same chip.
 - **Replacing a phone.** Speakers and microphones are in the design but untested, and calls, emergency calls and banking apps are unsolved. Keep your phone.

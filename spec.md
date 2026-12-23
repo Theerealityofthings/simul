@@ -23,7 +23,7 @@ Design rule: a choice in one product shouldn’t block another. The connector, t
 
 ## Targets
 
-On their own, I want the glasses to at least match the Raven Prism on computing, 3D graphics and pixels, and to add a second eye. The picture is full color by day and turns red at night. The long-term goal is to replace a phone, so the plan includes Wi-Fi, 4G and GPS. It leaves out Bluetooth and a touchpad: you would control it with your eyes, your hands or the keyboard. Runtime may be shorter.
+On their own, I want the glasses to at least match the Raven Prism on computing, 3D graphics and pixels, and to add a second eye. The picture is full color by day and turns red at night. The long-term goal is to replace a phone, so the plan includes Wi-Fi, 5G and GPS. It leaves out Bluetooth and a touchpad: you would control it with your eyes, your hands or the keyboard. Runtime may be shorter.
 
 |  | My target | Raven Prism |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ On their own, I want the glasses to at least match the Raven Prism on computing,
 | View, corner to corner | 30° | 30° |
 | Eye tracking | Both eyes | Yes, on its own chip |
 | Hand gestures | Yes, front camera | Front camera; gestures not listed |
-| Internet | Wi-Fi 6E and 4G; no Bluetooth | To be checked |
+| Internet | Wi-Fi 6E and 5G, both off until you click something; no Bluetooth | To be checked |
 | Position and motion | GPS, compass, gyroscope and accelerometer | To be checked |
 | System | Debian Linux | RavenOS (Linux) |
 | Battery | 2 × 500 mAh and a spare pair | Size not published; a spare pair is included |
@@ -51,7 +51,7 @@ flowchart LR
     FC["Front camera<br/>sees your hands"] --> LC["Linux computer<br/>QCS6490, 8 GB, motion sensor<br/>right front corner"]
     EC["Eye cameras<br/>one per eye, infrared light"] --> LC
     LC --> D["Two displays<br/>800 × 800 per eye<br/>full color, red at night"]
-    P["Power, 4G, Wi-Fi, GPS<br/>left front corner"] --- LC
+    P["Power, 5G, Wi-Fi, GPS<br/>left front corner"] --- LC
     B["Two batteries<br/>500 mAh, pull off to swap"] --> P
   end
   subgraph T["Tetra keyboard (optional)"]
@@ -76,7 +76,7 @@ Each part was picked for size first, then delay, then speed.
 | Motion sensor | TDK ICM-45686, gyroscope and accelerometer in one | 2.5 × 3 × 0.81 mm | Under 1 mW, so it can stay on all the time |
 | Wi-Fi | Qualcomm WCN6750 or WCN6856 | To be checked | The two Qualcomm lists for this chip. Both also contain Bluetooth, which gets no antenna and no software |
 | GPS | u-blox MIA-M10Q | 4.5 × 4.5 × 1 mm | About 25 mW, needs no outside parts, and reads GPS, Galileo, BeiDou and GLONASS |
-| Cellular | 4G (LTE Cat 1 bis), exact modem open | 17.7 × 15.8 × 2.4 mm as a ready-made module | Up to 10 Mbit/s with one antenna. The module is too tall for the corner, so the wearable pair needs its parts laid out on my own board. It must support phone calls, and T-Mobile lists one version of the Quectel EG800Q without voice |
+| Cellular | 5G RedCap: Qualcomm [Snapdragon X35](https://www.qualcomm.com/modems/products/snapdragon-x35-5g-modem-rf-system), or the QCM6490, which has a 5G modem inside | [29 × 32 × 2.4 mm](https://www.quectel.com/product/5g-redcap-rg255c-na/) as a ready-made module; to be checked as bare chips | Up to about 220 Mbit/s. The module is too big for the corner, so the parts have to go on my own board. It must support phone calls |
 | Keyboard’s computer | Radxa module with Qualcomm QCS8550 | 36 × 32 mm | About half the area of the Raspberry Pi module, which would now be slower than the glasses |
 
 The delay from moving your eyes to seeing the screen react should fall from about 60 ms to about 30 to 40 ms. For a pinch, it should fall from about 80 ms to about 45 to 50 ms. Most of the gain comes from faster cameras. These are calculations with assumed processing times, and the displays’ speed is still to be confirmed.
@@ -162,18 +162,42 @@ Simul is meant to play sound through bone and to pick up your voice through your
 
 **GPS** only listens to satellites, so it needs no cellular. Maps are saved ahead over Wi-Fi, and an app such as Organic Maps can then search and give directions with no connection. A compass shows which way you face when you stand still. The magnets in the battery tips may disturb it, so that needs a test.
 
-**Wi-Fi** brings in videos, books, maps and updates, which are saved for later. Metal blocks radio waves, so the left corner has a flush plastic window on its outer side, facing away from the head, with the antennas behind it.
+**Wi-Fi** brings in videos, books, maps and updates, which are saved for later. Metal blocks radio waves, so the left corner has a flush plastic window on its outer side, facing away from the head, with the Wi-Fi and GPS antennas behind it. The 5G antenna needs a second window that faces forward, with the shield behind it. That one isn’t in the 3D frame yet.
 
-**4G** covers texts, calls, messages, social platforms and live maps away from Wi-Fi. At 10 Mbit/s at best, video works but not at high quality. Heavy use should wait for Wi-Fi. The QCM6490 is the version of this chip with a 5G modem inside, which is the route to faster cellular later.
+**5G** covers texts, calls, messages, social platforms, live maps and video away from Wi-Fi. It is off until you click something, loads all of it, and turns off again. [How it is kept away from the head](#5g-in-the-glasses-shielded-from-the-head) is below. While it is off, nobody can call you. How it could check for calls with very little radio is still open.
+
+## 5G in the glasses, shielded from the head
+
+This is for as long as Una doesn’t exist. It is the version I want to try first, so the glasses work by themselves.
+
+- **Modem:** 5G RedCap, a smaller and slower kind of 5G made for watches and glasses, up to about 220 Mbit/s. Ready-made modules are about 29 × 32 × 2.4 mm, too big for the corner, so the chip would go on my own board. The other route is the QCM6490, the version of the main chip with a 5G modem inside.
+- **Place:** the front corner, with the antenna facing forward behind a plastic window. It is the farthest spot from the head.
+- **Shield:** a thin copper layer behind the antenna, between it and the face. Copper and aluminum both block these waves almost completely, so the size and position of the shield matter more than the metal.
+- **Bands:** only the middle 5G bands (2.5 to 3.7 GHz). The low bands have waves about 40 cm long, which wrap around a shield this small.
+- **Use:** off until you click something, then off again.
+
+**Decided on 23 December:** the antenna goes in the front corner with the shield, the spot with the lowest result in the model below. The modem should prefer the bands around 3.5 GHz, which did best, and use 2.5 GHz only when there is nothing else.
+
+My first computer model, share of the sent power that ends up in the head:
+
+| Antenna | 2.6 GHz | 3.5 GHz |
+|---|---|---|
+| Side arm, no shield | 54% | 43% |
+| Front corner, no shield | 33% | 26% |
+| **Front corner with shield** | **14%** | **9%** |
+
+The part that gets deeper than about 12 mm drops to around 2% at 2.6 GHz and 1% at 3.5 GHz. The model is simple: an oval head of one material, a plain antenna and no frame. On a reference case its hottest spot came out about 1.5 times too high, and its low-band results were not reliable, so they are left out.
+
+Two problems showed up. A shield 5 mm behind the antenna makes the antenna much harder to drive, so it needs a special shape. At 2.6 GHz the hottest spot on the skin got stronger, although the total fell. The legal limit is about that hottest spot, so the transmit power probably has to be capped.
 
 ## Una, the robot
 
-**This is an idea. Nothing is designed yet.** Una would be a small robot that follows you through the day. It would carry the 4G and Wi-Fi, and pass data to Simul with infrared light. On a video call, Una would be the camera that shows you.
+**This is an idea. Nothing is designed yet.** Una would be a small robot that follows you through the day. It would carry the 5G and Wi-Fi, and pass data to Simul with infrared light. On a video call, Una would be the camera that shows you.
 
 | What it would change | Why it matters |
 | --- | --- |
-| No 4G or Wi-Fi transmitter on the head | The legal limit for a radio this close to the head is the hardest one in this plan to meet. Una takes it away |
-| Less heat and battery use in the glasses | Sending on 4G costs 0.6 to 2 W, against 2.7 W for everything else at full power |
+| No 5G or strong Wi-Fi transmitter on the head | The legal limit for a radio this close to the head is the hardest one in this plan to meet. Una takes it away |
+| Less heat and battery use in the glasses | I estimated 0.6 to 2 W for sending on 4G, and expect 5G to be in the same range while it sends, against 2.7 W for everything else at full power |
 | A freer left corner | The modem, its amplifier and the antenna window could go. GPS can stay, because it only listens |
 | Video calls that show your face | Cameras on glasses can’t see the person wearing them |
 
@@ -197,7 +221,7 @@ What is hard:
 
 **A backup for when Una stays behind** is a core that comes out. It would hold the radios, the infrared link and a battery, about the size of a pocket battery pack. It would ride in Una, and clip to the outside of a jacket or bag, or to Tetra, when Una has to stay behind. It can’t go inside a pocket, because infrared doesn’t pass through cloth. It could also be built and tested long before the robot.
 
-**A backup radio is still open.** Live apps such as Instagram stop when the infrared link is blocked. Two ways to close the gaps: Tetra’s cable, or a weak short-range radio in the glasses that only reaches Una and only turns on when the light is blocked. It could run at around 1 mW, against up to about 200 mW for 4G.
+**A backup radio is still open.** Live apps such as Instagram stop when the infrared link is blocked. Two ways to close the gaps: Tetra’s cable, or a weak short-range radio in the glasses that only reaches Una and only turns on when the light is blocked. It could run at around 1 mW, against up to about 200 mW for 4G or 5G.
 
 **Radio in short bursts.** The backup radio would load as much as it can at full speed, then switch off until more is needed. At 100 Mbit/s, ten minutes of video at 2.5 Mbit/s loads in about 15 seconds, so the radio is on 2.5% of the time. A tap that needs something new switches it on for a moment. Una stays online and collects what comes in between bursts. Calls can’t load ahead, so they go over infrared first.
 
@@ -208,35 +232,13 @@ Suggested order of work:
 3. Try the idea with a following robot from a shop.
 4. Only then design Una.
 
-**Until Una exists: 5G in the glasses, shielded from the head.** This is the version I want to try first, so the glasses work by themselves.
-
-- **Modem:** 5G RedCap, a smaller and slower kind of 5G made for watches and glasses, up to about 220 Mbit/s. Ready-made modules are about 29 × 32 × 2.4 mm, too big for the corner, so the chip would go on my own board. The other route is the QCM6490, the version of the main chip with a 5G modem inside.
-- **Place:** the front corner, with the antenna facing forward behind a plastic window. It is the farthest spot from the head.
-- **Shield:** a thin copper layer behind the antenna, between it and the face. Copper and aluminum both block these waves almost completely, so the size and position of the shield matter more than the metal.
-- **Bands:** only the middle 5G bands (2.5 to 3.7 GHz). The low bands have waves about 40 cm long, which wrap around a shield this small.
-- **Use:** off until you click something, then off again.
-
-**Decided on 23 December:** the antenna goes in the front corner with the shield, the spot with the lowest result in the model below. The modem should prefer the bands around 3.5 GHz, which did best, and use 2.5 GHz only when there is nothing else.
-
-My first computer model, share of the sent power that ends up in the head:
-
-| Antenna | 2.6 GHz | 3.5 GHz |
-|---|---|---|
-| Side arm, no shield | 54% | 43% |
-| Front corner, no shield | 33% | 26% |
-| **Front corner with shield** | **14%** | **9%** |
-
-The part that gets deeper than about 12 mm drops to around 2% at 2.6 GHz and 1% at 3.5 GHz. The model is simple: an oval head of one material, a plain antenna and no frame. On a reference case its hottest spot came out about 1.5 times too high, and its low-band results were not reliable, so they are left out.
-
-Two problems showed up. A shield 5 mm behind the antenna makes the antenna much harder to drive, so it needs a special shape. At 2.6 GHz the hottest spot on the skin got stronger, although the total fell. The legal limit is about that hottest spot, so the transmit power probably has to be capped.
-
-**Once Una works,** the cellular moves out of the glasses and into Una. Simul then keeps only a weak short-range Wi-Fi radio that reaches Una. It is off, turns on when you click something, loads all of it, and turns off again. There is no Bluetooth. The parts and power tables on this page still show the 4G modem, until the 5G parts are chosen.
+**Once Una works,** the cellular moves out of the glasses and into Una. Simul then keeps only a weak short-range Wi-Fi radio that reaches Una. It is off, turns on when you click something, loads all of it, and turns off again. There is no Bluetooth.
 
 ## Replacing a phone
 
 | Phone job | Status |
 | --- | --- |
-| Internet, maps, texts, social platforms | Covered by 4G, Wi-Fi and GPS |
+| Internet, maps, texts, social platforms | Covered by 5G, Wi-Fi and GPS |
 | Calls, voice notes, video sound | Speakers and microphones are in the design, untested. Without Bluetooth it can’t use wireless earbuds |
 | Emergency calls | Not assured until the modem and the carrier both support voice calls |
 | Android apps | Many run on Linux through Waydroid, but it can’t reach the GPS directly |
@@ -265,7 +267,7 @@ Round 1 costs under $400 and answers the software questions. The displays wait f
 
 Expect about 1.4 hours with everything running. A simple screen of text, with the front camera off and the chip mostly idle, could reach about 3.5 hours in color and about 4 hours in red. The computer uses more than half the power; the second display costs about 6% of the runtime. The 1.5 W for the computer is a limit I set, not a measurement. If it needs 2 W, the full-power runtime drops to about 1.1 hours.
 
-At full power, GPS and light Wi-Fi use cost only a few minutes. Steady 4G use would cut 1.4 hours to about 1.1 with a good signal and about 45 minutes with a weak one. These figures are my estimates.
+At full power, GPS and light Wi-Fi use cost only a few minutes. Steady 4G use would have cut 1.4 hours to about 1.1 with a good signal and about 45 minutes with a weak one. 5G in short bursts should cost much less than that, but I haven’t worked it out yet. These figures are my estimates.
 
 | Part | Power | Weight |
 | --- | --- | --- |
@@ -274,7 +276,7 @@ At full power, GPS and light Wi-Fi use cost only a few minutes. Steady 4G use wo
 | Eye cameras and infrared lights | 0.12 W | 1 g |
 | Front camera | 0.16 W | 1 g |
 | Eye and hand software | 0.30 W | none |
-| GPS on, Wi-Fi and 4G waiting (4G sending adds 0.6 to 2 W) | 0.03 W | 1 g |
+| GPS on, Wi-Fi and 5G off (5G adds perhaps 0.6 to 2 W while it sends) | 0.03 W | 1 g |
 | Losses in the power board | 0.32 W | 1 g |
 | Speakers and microphones, while in use | 0.10 W more | 5 g |
 | Two 500 mAh batteries | supply 3.7 Wh | 19 g |
@@ -324,7 +326,7 @@ The glasses slipping on the nose is the biggest threat to eye tracking. In my si
 - **Slip:** a snug nose fit, plus two infrared reflections per eye so the software can correct itself.
 - **Eye safety:** infrared light must stay within the published eye-exposure limits. A specialist should check it before anyone wears it for long.
 - **Heat:** 2.7 W in the front of the glasses. By my estimate the metal front can shed about 2.1 W while staying 18 °C above the room, so full power can’t run without a break. The old thick arm could shed only about 1 W, which is one reason the computer moved. A complete QCS6490 test board draws about 10 W at full speed, so the glasses must limit the chip and leave long, heavy work to the keyboard. Plastic covers sit on the skin side.
-- **Radio exposure:** a 4G antenna this close to the head is the hardest legal limit to meet. The US limit is 1.6 W/kg, and a [study of 4G glasses](https://repository.lboro.ac.uk/articles/journal_contribution/Dual-band_4G_eyewear_antenna_and_SAR_implications/9572519) went over the limits unless transmit power was lowered. An antenna specialist should design this part, and a test lab must measure it before anyone sells it.
+- **Radio exposure:** a 4G or 5G antenna this close to the head is the hardest legal limit to meet. The US limit is 1.6 W/kg, and a [study of 4G glasses](https://repository.lboro.ac.uk/articles/journal_contribution/Dual-band_4G_eyewear_antenna_and_SAR_implications/9572519) went over the limits unless transmit power was lowered. An antenna specialist should design this part, and a test lab must measure it before anyone sells it.
 - **Approvals:** glasses with my own radio layout need radio certification and carrier approval before sale. Ready-made, certified modules avoid much of that for the desk tests.
 - **Alignment:** two separate display modules must stay parallel. An aligned pair from Vuzix would remove most of this risk.
 - **Computer shape:** the tightest part of the design. Ready-made QCS6490 modules are 42 × 36 mm. Mine must fit the right front corner on a 28.6 × 12.6 mm board with parts on both sides, about half the area of that module, and chip pads only 0.35 mm apart. A specialist should check that it fits before I settle the frame. If it doesn’t, the right corner has to grow.
@@ -337,8 +339,10 @@ Still open:
 - [ ] The wearer’s distance between pupils, head width at the temples, and prescription if any
 - [ ] Same picture in both eyes at first, or real 3D from the start?
 - [ ] Are the bone speakers behind the ear loud enough, or do they have to go in front of it?
-- [ ] Does Una take over 4G and Wi-Fi, so they can leave the glasses?
-- [ ] Which 4G modem supports normal and emergency calls on US carriers?
+- [ ] Does Una take over 5G, so it can leave the glasses?
+- [ ] Which antenna shape still works with a shield 5 mm behind it?
+- [ ] How do calls reach you while the 5G is off?
+- [ ] Which 5G modem supports normal and emergency calls on US carriers?
 - [ ] Is one eye camera enough? Both eyes point the same way, so one should do for picking things on a screen. The second helps only with judging distance, or as a backup.
 - [ ] Can Vuzix or DigiLens set the picture 2 m away and 8° down, and run red alone at night?
 - [ ] Can I buy the combined memory part, and the Qualcomm chip with its power chips, in small numbers?
