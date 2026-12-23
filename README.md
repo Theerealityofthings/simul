@@ -2,13 +2,15 @@
 
 *Part of [Thee Reality of Things](https://github.com/Theerealityofthings). Nothing here is for sale or built yet.*
 
-Our design for smart glasses that would be a small Linux computer by themselves: a color picture in each eye, eye tracking, and hand gestures. One day we would like them to replace a phone.
+My design for smart glasses that would be a small Linux computer by themselves: a color picture in each eye, eye tracking, and hand gestures. One day I'd like them to replace a phone.
+
+The aim is to stay connected with the rest of the world while looking up at it: eyes relaxed, head up, and free to move, instead of bent over a screen.
 
 **Status: an idea with a parts list and a 3D frame.** Nothing is built and no parts are bought.
 
 ![Design render from the front corner](images/simul-front-angle.png)
 
-## What we are aiming for
+## What I'm aiming for
 
 | | Plan |
 |---|---|
@@ -38,10 +40,10 @@ The [full spec](spec.md) has every part, the reasons, the tests with pass marks,
 
 These are renders of a 3D model, not photos. The [first version](images/first-frame-idea.png) had thick arms with the computer inside. Moving it to the front corners let the arms shrink from 15 to 5 mm tall.
 
-## What we know is hard
+## What I know is hard
 
-- **Slipping.** In our simulation, a slip of a third of a millimeter on the nose moved the gaze point by 2°. That is enough to miss a button.
-- **Heat.** Full power is about 2.7 W. We estimate the front can shed about 2.1 W before it gets too warm.
+- **Slipping.** In my simulation, a slip of a third of a millimeter on the nose moved the gaze point by 2°. That is enough to miss a button.
+- **Heat.** Full power is about 2.7 W. I estimate the front can shed about 2.1 W before it gets too warm.
 - **Radio next to the head.** 4G has strict exposure limits and needs a specialist and a test lab.
 - **Fitting the computer.** The board has about half the area of ready-made modules with the same chip.
 - **Replacing a phone.** There are no microphones or speakers in the design yet, and calls, emergency calls and banking apps are unsolved. Keep your phone.
