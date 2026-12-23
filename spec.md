@@ -195,9 +195,27 @@ Suggested order of work:
 3. Try the idea with a following robot from a shop.
 4. Only then design Una.
 
-**Before Una exists:** the cellular modem could live in Tetra. Its aluminum bottom faces the thighs and already blocks radio waves, so no extra shield is needed. The antennas would sit behind a plastic window on the outer edge, away from the body and the hands. Tetra’s cable then gives the glasses internet with every radio in them off. Without the cable, they use the weak Wi-Fi. Still to check: whether the modem disturbs the magnetic key sensors, and how much battery room it takes.
+**Until Una exists: 5G in the glasses, shielded from the head.** This is the version I want to try first, so the glasses work by themselves.
 
-**Decided on 22 December:** the 4G goes to Una. Simul keeps only a weak short-range Wi-Fi radio that reaches Una. It is off, turns on when you click something, loads all of it, and turns off again. There is no Bluetooth. The parts and power tables on this page still show the 4G modem, until the link to Una passes its test.
+- **Modem:** 5G RedCap, a smaller and slower kind of 5G made for watches and glasses, up to about 220 Mbit/s. Ready-made modules are about 29 × 32 × 2.4 mm, too big for the corner, so the chip would go on my own board. The other route is the QCM6490, the version of the main chip with a 5G modem inside.
+- **Place:** the front corner, with the antenna facing forward behind a plastic window. It is the farthest spot from the head.
+- **Shield:** a thin copper layer behind the antenna, between it and the face. Copper and aluminum both block these waves almost completely, so the size and position of the shield matter more than the metal.
+- **Bands:** only the middle 5G bands (2.5 to 3.7 GHz). The low bands have waves about 40 cm long, which wrap around a shield this small.
+- **Use:** off until you click something, then off again.
+
+My first computer model, share of the sent power that ends up in the head:
+
+| Antenna | 2.6 GHz | 3.5 GHz |
+|---|---|---|
+| Side arm, no shield | 54% | 43% |
+| Front corner, no shield | 33% | 26% |
+| **Front corner with shield** | **14%** | **9%** |
+
+The part that gets deeper than about 12 mm drops to around 2% at 2.6 GHz and 1% at 3.5 GHz. The model is simple: an oval head of one material, a plain antenna and no frame. On a reference case its hottest spot came out about 1.5 times too high, and its low-band results were not reliable, so they are left out.
+
+Two problems showed up. A shield 5 mm behind the antenna makes the antenna much harder to drive, so it needs a special shape. At 2.6 GHz the hottest spot on the skin got stronger, although the total fell. The legal limit is about that hottest spot, so the transmit power probably has to be capped.
+
+**Once Una works,** the cellular moves out of the glasses and into Una. Simul then keeps only a weak short-range Wi-Fi radio that reaches Una. It is off, turns on when you click something, loads all of it, and turns off again. There is no Bluetooth. The parts and power tables on this page still show the 4G modem, until the 5G parts are chosen.
 
 ## Replacing a phone
 
