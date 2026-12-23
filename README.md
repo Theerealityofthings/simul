@@ -21,6 +21,7 @@ It's also to connect people with the rest of the world. It's making it so you ca
 | Cameras | One in the bridge for your hands, one small one per eye |
 | Radios | GPS, which only listens, and a weak Wi-Fi radio that is off until you click something. 5G in the front corner, shielded from the head and also off until you click, until Una takes it over. No Bluetooth |
 | Sound | Bone speakers in the battery tips, a voice sensor in a nose pad, two microphones in the bridge |
+| Flicker | Brightness by current instead of blinking, plus a one-color mode with constant light. To be tested |
 | Motion | Gyroscope and accelerometer in one chip |
 | Batteries | Two 500 mAh tips that pull off the ends of the arms |
 | Running time | Estimated 1.4 hours with everything on, about 3.5 hours of simple reading |

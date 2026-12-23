@@ -124,6 +124,19 @@ Pupil distance moves the pictures apart or together, and nose pads in a few dept
 
 Why not bigger or smaller: at 50° the eye would turn 18° to reach the edges and sharpness would fall to 22 pixels per degree. At 20° text would be sharp, but little would fit.
 
+## No flicker
+
+Some people get headaches or eye strain from flicker, even when they can't see it. So the rule is constant light wherever possible, and very fast light where it isn't.
+
+- **Brightness by current (DC dimming), never by blinking (PWM).** Turning the picture down lowers the current to the LEDs. They are not switched on and off to look dimmer.
+- **DC dimming alone doesn't fix full color.** The planned display shows red, green and blue one after another on the same panel, so the light changes even at full brightness. That needs speed. A [2025 paper on displays for glasses](https://lcd.creol.ucf.edu/Publications/2025/AP-7-034001-2025.pdf) recommends 360 full pictures a second, which is 1,080 color flashes, to avoid color fringes when the eyes move.
+- **A flicker-free mode with one color.** With only the red or only the green LED on, the light can stay on without a break. Night mode already works this way. The panel must then make its shades without blinking either, which has to be measured.
+- **Goal for color:** [IEEE's advice for LED lights](https://www.lightnowblog.com/2015/08/brodrick-on-new-recommended-practice-for-led-flicker/) counts full on-off blinking as low risk from 1,250 times a second, and as having no known effect from about 3,000. It was written for room lights, not for displays in front of the eye.
+
+Two costs: LEDs shift color slightly at low current, so each brightness step needs its own color correction. And a picture that is lit all the time smears a little when it moves.
+
+Test: point a fast light sensor at the display at 5%, 25% and 100% brightness, in color and in one color. Pass: no blinking below 1,250 a second in color, and under 1% change in the one-color mode.
+
 ## Sound and voice
 
 Simul is meant to play sound through bone and to pick up your voice through your nose, with ordinary microphones beside it. The arms stay as thin as before.
@@ -202,6 +215,8 @@ Suggested order of work:
 - **Shield:** a thin copper layer behind the antenna, between it and the face. Copper and aluminum both block these waves almost completely, so the size and position of the shield matter more than the metal.
 - **Bands:** only the middle 5G bands (2.5 to 3.7 GHz). The low bands have waves about 40 cm long, which wrap around a shield this small.
 - **Use:** off until you click something, then off again.
+
+**Decided on 23 December:** the antenna goes in the front corner with the shield, the spot with the lowest result in the model below. The modem should prefer the bands around 3.5 GHz, which did best, and use 2.5 GHz only when there is nothing else.
 
 My first computer model, share of the sent power that ends up in the head:
 
@@ -328,6 +343,7 @@ Still open:
 - [ ] Can Vuzix or DigiLens set the picture 2 m away and 8° down, and run red alone at night?
 - [ ] Can I buy the combined memory part, and the Qualcomm chip with its power chips, in small numbers?
 - [ ] How does the chip’s single video link feed two displays?
+- [ ] Avegant: how many color flashes a second, can the LEDs be dimmed by current, and does the panel make shades by blinking?
 
 ## Sources
 
